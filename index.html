@@ -11,6 +11,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="img/car-side.webp" as="image">
 <link rel="apple-touch-icon" href="icons/kodo-180.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch-1290x2796.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch-1179x2556.png">
 <link rel="icon" type="image/svg+xml" href="icons/logo.svg">
 <title>KODO</title>
 <style>
@@ -44,9 +46,9 @@ main{padding:2px 16px calc(120px + env(safe-area-inset-bottom));max-width:640px;
 .hero{position:relative;border-radius:28px;overflow:hidden;margin-bottom:14px;
   background:linear-gradient(180deg,#1b1e23 0%,#121418 100%);border:1px solid var(--line);
   box-shadow:0 20px 50px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
-.stage{position:relative;padding:30px 0 22px;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.stage{position:relative;padding:34px 0 54px;overflow:hidden;cursor:pointer;touch-action:manipulation}
 .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 88%,rgba(255,255,255,.13),transparent 70%)}
-.stage::after{content:"";position:absolute;left:8%;right:8%;bottom:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}
+.stage::after{content:"";position:absolute;left:8%;right:8%;bottom:54px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}
 .stage .hint{position:absolute;top:12px;right:14px;font-size:11px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.28);text-transform:uppercase;z-index:1}
 .car{position:relative;z-index:1;width:min(94%,400px);margin:0 auto;aspect-ratio:614/208}
 .carbody{position:absolute;inset:0;transform-origin:50% 92%}
@@ -97,7 +99,7 @@ main{padding:2px 16px calc(120px + env(safe-area-inset-bottom));max-width:640px;
 .hint{color:var(--muted);font-size:13px;margin:6px 6px 14px;line-height:1.45}
 .muted{color:var(--muted)}
 .btn{appearance:none;-webkit-appearance:none;border:0;border-radius:16px;padding:14px 16px;font-weight:700;width:100%;cursor:pointer;text-align:center;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 24px -10px rgba(255,59,78,.7);
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 24px -10px rgba(var(--acc-rgb),.7);
   transition:transform .12s var(--out),filter .12s}
 .btn:active,.row:active,.spec:active,.tile:active{transform:scale(.97)}
 .btn:active{filter:brightness(1.1)}
@@ -108,7 +110,7 @@ main{padding:2px 16px calc(120px + env(safe-area-inset-bottom));max-width:640px;
 .two .btn{margin-bottom:14px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
 .tile{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:var(--s1);border:1px solid var(--line);cursor:pointer;text-align:left;font-weight:700;transition:transform .12s var(--out)}
-.tile i{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(255,59,78,.14);color:var(--accent);font-style:normal}
+.tile i{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(var(--acc-rgb),.14);color:var(--accent);font-style:normal}
 .tile svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tile small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
 
@@ -177,13 +179,14 @@ details summary::-webkit-details-marker{display:none}
 label{display:block;font-size:12px;color:var(--muted);margin:0 0 12px;font-weight:700;letter-spacing:.02em}
 input,select,textarea{display:block;width:100%;min-height:48px;margin-top:6px;font:16px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--text);background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
 textarea{resize:vertical}
-input:focus,select:focus,textarea:focus{outline:0;border-color:rgba(255,59,78,.7);box-shadow:0 0 0 4px rgba(255,59,78,.15)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:rgba(var(--acc-rgb),.7);box-shadow:0 0 0 4px rgba(var(--acc-rgb),.15)}
 .checks{background:var(--s2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .checks label{display:flex;gap:12px;align-items:center;color:var(--text);font-weight:500;font-size:16px;padding:12px 14px;margin:0;border-bottom:1px solid var(--line);letter-spacing:0}
 .checks label:last-child{border-bottom:0}
 input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--accent);-webkit-appearance:checkbox;appearance:auto;box-shadow:none}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:rgba(244,245,247,.95);color:#0a0b0d;padding:10px 18px;border-radius:22px;font-weight:700;font-size:14px;z-index:30;opacity:0;transition:opacity .2s,transform .3s var(--spring);pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.toast{width:max-content;max-width:calc(100% - 32px);text-align:center}
 
 /* hero gauges */
 .gauges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
@@ -207,7 +210,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:0;padd
 .anim .g-val{animation:sweep 1.4s .35s cubic-bezier(.3,.7,.2,1) both}
 @keyframes sweep{0%{stroke-dashoffset:100}45%{stroke-dashoffset:0}100%{stroke-dashoffset:var(--to)}}
 .odo{cursor:pointer}
-.odo-input{display:inline-block;width:170px;min-height:0;margin:0;padding:0 8px;font:700 34px/1.15 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.03em;background:var(--s2);border-radius:10px;border:1px solid rgba(255,59,78,.7)}
+.odo-input{display:inline-block;width:170px;min-height:0;margin:0;padding:0 8px;font:700 34px/1.15 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.03em;background:var(--s2);border-radius:10px;border:1px solid rgba(var(--acc-rgb),.7)}
 
 /* time of day */
 .stage.day::before{background:radial-gradient(45% 60% at 88% 0%,rgba(255,214,160,.22),transparent 70%),radial-gradient(60% 70% at 50% 88%,rgba(255,255,255,.14),transparent 70%)}
@@ -416,8 +419,128 @@ a.btn{display:inline-block;text-decoration:none}
 .doc-thumb svg{width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .costs{margin-top:14px}
 .tile b.dotx{display:inline-block;vertical-align:middle}
-.park .p-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,59,78,.14);color:var(--accent);flex:none}
+.park .p-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(var(--acc-rgb),.14);color:var(--accent);flex:none}
 .park .p-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== v12 visual upgrades ===== */
+:root{--acc-rgb:255,59,78}
+
+/* showroom floor + light streaks */
+.carbody{-webkit-box-reflect:below -3px linear-gradient(transparent 60%,rgba(255,255,255,.2))}
+.streak{position:absolute;left:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);opacity:0;pointer-events:none;z-index:0}
+.streak.s1{top:30%;width:38%}.streak.s2{top:44%;width:60%}.streak.s3{top:58%;width:44%}.streak.s4{top:24%;width:26%}
+.stage.night .streak{background:linear-gradient(90deg,transparent,rgba(150,190,255,.6),transparent)}
+.stage.go .streak{animation:streakRun .75s var(--out) both}
+.stage.go .streak.s2{animation-delay:.05s}.stage.go .streak.s3{animation-delay:.12s}.stage.go .streak.s4{animation-delay:.18s}
+@keyframes streakRun{0%{opacity:0;transform:translateX(-70%)}20%{opacity:1}100%{opacity:0;transform:translateX(280%)}}
+.car-scroll{transform:translateY(calc(var(--sp,0) * 26px)) scale(calc(1 - var(--sp,0) * .2));opacity:calc(1 - var(--sp,0) * .75);transform-origin:50% 80%}
+
+/* compact header car when scrolled */
+.mini-car{height:20px;width:auto;opacity:0;transform:translateX(14px);transition:opacity .3s,transform .4s var(--out);pointer-events:none;margin-left:2px}
+header.top.compact .mini-car{opacity:1;transform:none;pointer-events:auto;cursor:pointer}
+
+/* engine start button */
+.start{position:absolute;top:10px;left:12px;z-index:3;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;color:#fff;display:grid;place-content:center;gap:1px;text-align:center;line-height:1.15;
+  background:radial-gradient(circle at 50% 30%,#41464f,#17191d 70%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.07),0 0 0 4px rgba(var(--acc-rgb),.55),0 0 18px rgba(var(--acc-rgb),.4),inset 0 2px 3px rgba(255,255,255,.18),inset 0 -3px 6px rgba(0,0,0,.5);
+  transition:transform .12s var(--out),box-shadow .3s}
+.start span{font-size:6.5px;font-weight:800;letter-spacing:.14em;color:rgba(255,255,255,.6)}
+.start b{font-size:10.5px;font-weight:900;letter-spacing:.06em}
+.start:active{transform:scale(.9)}
+.start::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(var(--acc-rgb),.5);animation:breathe 2.4s ease-in-out infinite;pointer-events:none}
+.start.on{box-shadow:0 0 0 2px rgba(255,255,255,.1),0 0 0 4px rgba(var(--acc-rgb),1),0 0 34px rgba(var(--acc-rgb),.9),inset 0 2px 3px rgba(255,255,255,.2)}
+@keyframes breathe{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.8;transform:scale(1.08)}}
+
+/* rolling odometer */
+#odo-num{display:inline-flex;line-height:1;vertical-align:baseline}
+.dg{display:inline-block;height:1em;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.dg-s{display:flex;flex-direction:column;transform:translateY(calc(var(--d) * -1em));transition:transform 1.4s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k) * 55ms)}
+.dg-s span{display:block;height:1em;line-height:1em}
+.dg-c{display:inline-block}
+
+/* gauge needles */
+.g-needle{transform-box:view-box;transform-origin:50px 50px;transform:rotate(var(--ang))}
+.g-needle line{stroke:#fff;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--gc,#fff))}
+.g-tick.lit{stroke:var(--gc,#fff)}
+.anim .g-needle,.gauges.sweep .g-needle{animation:needle 1.4s .35s cubic-bezier(.3,.7,.2,1) both}
+.gauges.sweep .g-val{animation:sweep 1.4s .1s cubic-bezier(.3,.7,.2,1) both}
+.gauges.sweep .g-needle{animation-delay:.1s}
+@keyframes needle{0%{transform:rotate(135deg)}45%{transform:rotate(405deg)}100%{transform:rotate(var(--ang))}}
+.g-warn{position:absolute;top:17%;left:50%;width:15px;height:15px;transform:translateX(-50%);color:var(--gc)}
+.g-warn svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gauge.over .g-warn{animation:blink 1s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* launch splash */
+#splash{position:fixed;inset:0;z-index:100;background:#0a0b0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .4s ease,transform .55s var(--out)}
+#splash.out{opacity:0;transform:scale(1.08);pointer-events:none}
+.sp-logo{width:150px;overflow:visible}
+.sp-ink{stroke:#f4f5f7;stroke-width:13;stroke-dasharray:1 2;stroke-dashoffset:1;animation:spDraw .3s ease-out forwards}
+.sp-ink.k1{animation-delay:.05s}.sp-ink.k2{animation-delay:.24s}.sp-ink.k3{animation-delay:.45s}.sp-ink.k4{animation-delay:.58s;animation-duration:.36s}
+.sp-dk{stroke:var(--accent);stroke-width:9;opacity:0;transform:translateY(-16px);animation:spDrop .32s cubic-bezier(.34,1.56,.64,1) forwards .92s}
+.sp-dk.d2{animation-delay:1s}
+.sp-word{font-size:12px;font-weight:800;letter-spacing:.5em;padding-left:.5em;color:#8a9099;opacity:0;animation:spUp .4s 1s forwards}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spDrop{to{opacity:1;transform:none}}
+@keyframes spUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* save animations */
+.burst{position:fixed;left:50%;top:42%;width:120px;height:120px;margin:-60px 0 0 -60px;z-index:60;pointer-events:none}
+.burst svg{width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.burst circle{stroke:var(--accent);stroke-width:3;stroke-dasharray:150;stroke-dashoffset:150;animation:bDraw .45s var(--out) forwards;filter:drop-shadow(0 0 8px rgba(var(--acc-rgb),.7))}
+.burst path{stroke:#fff;stroke-width:4;stroke-dasharray:40;stroke-dashoffset:40;animation:bDraw .3s .3s var(--out) forwards}
+.burst b{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--accent);transform:rotate(var(--a)) translateY(0);animation:bPart .7s .3s var(--out) forwards;opacity:0}
+.burst b:nth-child(odd){background:#ffc548}
+.burst{animation:bOut .3s .85s forwards}
+.burst .drop{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50% 0 50% 50%;transform:rotate(-45deg) translate(70px,-70px);background:linear-gradient(135deg,#ffd27a,var(--accent));animation:bDrop .45s cubic-bezier(.5,0,.9,.4) forwards;box-shadow:0 0 18px rgba(var(--acc-rgb),.6)}
+.burst .ring{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid var(--accent);opacity:0;animation:bRing .55s .42s var(--out) forwards}
+.burst .ring.r2{animation-delay:.52s;border-color:#ffc548}
+@keyframes bDraw{to{stroke-dashoffset:0}}
+@keyframes bPart{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-70px)}}
+@keyframes bOut{to{opacity:0;transform:scale(.9)}}
+@keyframes bDrop{0%{transform:rotate(-45deg) translate(90px,-90px) scale(.8)}90%{transform:rotate(-45deg) translate(0,0) scale(1)}100%{transform:rotate(-45deg) scale(.2);opacity:0}}
+@keyframes bRing{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(4)}}
+.confetti{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
+
+/* trophies */
+.trophies{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:16px 10px}
+.tr{text-align:center;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.25}
+.tr i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;font-style:normal;font-weight:900;font-size:14px;letter-spacing:-.02em;color:#3a2600;
+  background:radial-gradient(circle at 35% 28%,#fff6c8,#f1c232 45%,#9c6d06);box-shadow:0 4px 14px rgba(241,194,50,.3),inset 0 -3px 6px rgba(0,0,0,.25),inset 0 2px 2px rgba(255,255,255,.5)}
+.tr.silver i{color:#1e2328;background:radial-gradient(circle at 35% 28%,#fff,#cfd4db 45%,#7a818b);box-shadow:0 4px 14px rgba(200,210,220,.2),inset 0 -3px 6px rgba(0,0,0,.25),inset 0 2px 2px rgba(255,255,255,.6)}
+.tr.locked i{background:var(--s2);color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line2)}
+.tr.locked{opacity:.5}
+.tr.got{color:var(--text)}
+
+/* fuel tank */
+.tank-card{display:flex;gap:18px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:16px;margin:14px 0}
+.tank{position:relative;width:84px;height:112px;flex:none;border-radius:20px 20px 24px 24px;background:var(--s2);border:2px solid var(--line2);overflow:hidden;transform-origin:50% 100%}
+.tank::after{content:"";position:absolute;left:10px;top:10px;bottom:10px;width:7px;border-radius:4px;background:rgba(255,255,255,.08);z-index:2}
+.liquid{position:absolute;left:0;right:0;bottom:0;height:var(--lv);background:linear-gradient(180deg,rgba(var(--acc-rgb),.9),rgba(var(--acc-rgb),.5))}
+.tank.soon .liquid{background:linear-gradient(180deg,rgba(255,178,36,.95),rgba(255,178,36,.5))}
+.tank.over .liquid{background:linear-gradient(180deg,rgba(255,91,95,.95),rgba(255,91,95,.5))}
+.wave{position:absolute;left:0;top:-9px;width:200%;height:10px;animation:wave 2.6s linear infinite}
+.wave path{fill:rgba(var(--acc-rgb),.9)}
+.tank.soon .wave path{fill:rgba(255,178,36,.95)}.tank.over .wave path{fill:rgba(255,91,95,.95)}
+.anim .liquid{animation:tankFill 1.4s .3s cubic-bezier(.34,1.3,.64,1) both}
+.anim .tank{animation:slosh 1.3s .35s ease-out}
+@keyframes wave{to{transform:translateX(-50%)}}
+@keyframes tankFill{from{height:0}}
+@keyframes slosh{0%{transform:rotate(0)}20%{transform:rotate(-4deg)}45%{transform:rotate(3deg)}70%{transform:rotate(-1.5deg)}100%{transform:rotate(0)}}
+.tank-info b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;margin:2px 0}
+
+/* tab slide transitions */
+#app.from-r{animation:fromR .34s var(--out)}
+#app.from-l{animation:fromL .34s var(--out)}
+@keyframes fromR{from{transform:translateX(42px);opacity:.25}}
+@keyframes fromL{from{transform:translateX(-42px);opacity:.25}}
+
+/* themes */
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sw-btn{background:var(--s1);border:1.5px solid var(--line);border-radius:18px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:transform .12s var(--out),border-color .2s}
+.sw-btn:active{transform:scale(.95)}
+.sw-btn i{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 16px var(--c1)}
+.sw-btn.on{border-color:var(--c1);color:var(--text)}
 
 /* entrance */
 .anim .rise{animation:rise .5s var(--out) both;animation-delay:calc(var(--i,0) * 40ms + 80ms)}
@@ -428,6 +551,10 @@ a.btn{display:inline-block;text-decoration:none}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><svg class="sp-logo" viewBox="6 0 206 96"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path class="sp-ink k1" pathLength="1" d="M28 27C44 27 58 25 70 21C69 27 66 31 60 35"/><path class="sp-ink k2" pathLength="1" d="M24 58C20 74 28 81 50 81C62 81 74 80 86 77"/>
+  <path class="sp-ink k3" pathLength="1" d="M134 16L144 42"/><path class="sp-ink k4" pathLength="1" d="M180 34C160 41 136 52 131 66C127 79 139 84 160 84C171 84 182 83 192 80"/>
+  <path class="sp-dk" d="M181 10L188 25"/><path class="sp-dk d2" d="M200 6L207 21"/></g></svg><div class="sp-word">KODO</div></div>
 <header class="top" id="title"></header>
 <main id="app"></main>
 
@@ -458,7 +585,7 @@ a.btn{display:inline-block;text-decoration:none}
 <script>
 'use strict';
 const KEY = 'kodo.v1';
-const APP_VERSION = 11; // keep in step with VERSION in sw.js
+const APP_VERSION = 12; // keep in step with VERSION in sw.js
 const $ = (s, r = document) => r.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2, 10);
 const pad = n => String(n).padStart(2, '0');
@@ -535,7 +662,7 @@ function ensureFields(d) {
 }
 D = ensureFields(D); localStorage.setItem(KEY, JSON.stringify(D));
 let tab = 'home';
-function save() { localStorage.setItem(KEY, JSON.stringify(D)); render(); }
+function save() { localStorage.setItem(KEY, JSON.stringify(D)); render(); checkBadges(); }
 
 /* ---------- derived values ---------- */
 function points() {
@@ -614,15 +741,15 @@ const swipeRow = (inner, { right, left, id }) => `<div class="swipe"${right ? ` 
 
 // 270° dial. pct 0..1 is how full the arc is.
 const ARC = 'M23.13 76.87 A38 38 0 1 1 76.87 76.87';
-function gauge({ cls = '', pct, big, unit, label, sub, act, id, ends }) {
+function gauge({ cls = '', pct, big, unit, label, sub, act, id, ends, warn }) {
   const p = Math.max(0, Math.min(1, pct || 0));
   const ticks = [0, .25, .5, .75, 1].map(f => {
     const a = (135 + 270 * f) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
-    return `<line class="g-tick" x1="${(50 + 29 * c).toFixed(1)}" y1="${(50 + 29 * sn).toFixed(1)}" x2="${(50 + 25 * c).toFixed(1)}" y2="${(50 + 25 * sn).toFixed(1)}"/>`;
+    return `<line class="g-tick${f <= p + .001 && p > 0 ? ' lit' : ''}" x1="${(50 + 29 * c).toFixed(1)}" y1="${(50 + 29 * sn).toFixed(1)}" x2="${(50 + 25 * c).toFixed(1)}" y2="${(50 + 25 * sn).toFixed(1)}"/>`;
   }).join('');
-  return `<button class="gauge ${cls}" data-act="${act}"${id ? ` data-id="${id}"` : ''} style="--to:${(100 - p * 100).toFixed(1)}">
-    <div class="g-dial"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="g-track" d="${ARC}" pathLength="100"/><path class="g-val" d="${ARC}" pathLength="100"/>${ticks}${ends ? `<text class="g-end" x="27" y="93" text-anchor="middle">${ends[0]}</text><text class="g-end" x="73" y="93" text-anchor="middle">${ends[1]}</text>` : ''}</svg>
-      <div class="g-txt"><b>${big}</b><small>${unit}</small></div></div>
+  return `<button class="gauge ${cls}" data-act="${act}"${id ? ` data-id="${id}"` : ''} style="--to:${(100 - p * 100).toFixed(1)};--ang:${(135 + 270 * p).toFixed(1)}deg">
+    <div class="g-dial"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="g-track" d="${ARC}" pathLength="100"/><path class="g-val" d="${ARC}" pathLength="100"/>${ticks}<g class="g-needle"><line x1="75" y1="50" x2="86" y2="50"/></g>${ends ? `<text class="g-end" x="27" y="93" text-anchor="middle">${ends[0]}</text><text class="g-end" x="73" y="93" text-anchor="middle">${ends[1]}</text>` : ''}</svg>
+      ${warn ? `<span class="g-warn" title="Low">${ICON.fuel}</span>` : ''}<div class="g-txt"><b>${big}</b><small>${unit}</small></div></div>
     <div class="g-lab">${label}<span>${sub}</span></div></button>`;
 }
 
@@ -910,6 +1037,106 @@ function shareLocation() {
   }, () => toast("Couldn't get your location. Check Location permission for Safari."), { enableHighAccuracy: true, timeout: 10000 });
 }
 
+/* ---------- v12 visuals ---------- */
+const THEMES = {
+  kodo: ['#ff3b4e', '#ff6b3d', '255,59,78', 'KODO red'],
+  soul: ['#d3102c', '#8f0a20', '211,16,44', 'Soul red'],
+  blue: ['#2f7bff', '#00b4ff', '47,123,255', 'Electric blue'],
+  green: ['#14a35e', '#57d48b', '20,163,94', 'Racing green'],
+  amber: ['#ff9500', '#ffc93d', '255,149,0', 'Sunset amber'],
+  violet: ['#8b5cf6', '#d07cff', '139,92,246', 'Neon violet'],
+};
+function applyTheme() {
+  const t = THEMES[D.settings?.theme] || THEMES.kodo, r = document.documentElement.style;
+  r.setProperty('--accent', t[0]); r.setProperty('--accent2', t[1]); r.setProperty('--acc-rgb', t[2]);
+}
+
+// Odometer drum: each digit is a 0-9 column moved with --d.
+let odoShown = null;
+function odoDigits(n) {
+  const str = num(n); let k = 0;
+  return [...str].reverse().map(ch => /\d/.test(ch) ? `<span class="dg"><span class="dg-s" style="--d:${ch};--k:${++k}">${[...'0123456789'].map(x => `<span>${x}</span>`).join('')}</span></span>` : `<span class="dg-c">${ch}</span>`).reverse().join('');
+}
+function rollOdo(from, to) {
+  const el = $('#odo-num'); if (!el || reduced) return;
+  const cols = [...el.querySelectorAll('.dg-s')], t = String(Math.round(to)), f = String(Math.max(0, Math.round(from))).padStart(t.length, '0').slice(-t.length);
+  cols.forEach((c, i) => { c.style.transition = 'none'; c.style.setProperty('--d', f[i]); });
+  void el.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => cols.forEach((c, i) => { c.style.transition = ''; c.style.setProperty('--d', t[i]); })));
+}
+
+function celebrate(kind) {
+  if (reduced) return;
+  const el = document.createElement('div'); el.className = 'burst ' + kind;
+  el.innerHTML = kind === 'fuel' ? '<i class="drop"></i><i class="ring"></i><i class="ring r2"></i>'
+    : '<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-15"/></svg>' + Array.from({ length: 10 }, (_, i) => `<b style="--a:${i * 36}deg"></b>`).join('');
+  document.body.append(el); setTimeout(() => el.remove(), 1200);
+}
+function confetti() {
+  if (reduced) return;
+  const c = document.createElement('canvas'), dpr = devicePixelRatio || 1, W = innerWidth, H = innerHeight;
+  c.className = 'confetti'; c.width = W * dpr; c.height = H * dpr; document.body.append(c);
+  const g = c.getContext('2d'); g.scale(dpr, dpr);
+  const cols = [getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#ff3b4e', '#ffc548', '#4fe597', '#4f9dff', '#ffffff'];
+  const P = Array.from({ length: 150 }, () => ({ x: W / 2 + (Math.random() - .5) * 60, y: H * .38, vx: (Math.random() - .5) * 14, vy: -Math.random() * 13 - 4, r: Math.random() * 6 + 5, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: cols[Math.random() * cols.length | 0] }));
+  const t0 = performance.now();
+  const step = t => {
+    const e = t - t0; g.clearRect(0, 0, W, H);
+    for (const q of P) { q.vy += .32; q.vx *= .99; q.x += q.vx; q.y += q.vy; q.a += q.va; g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.globalAlpha = Math.max(0, 1 - e / 2000); g.fillStyle = q.c; g.fillRect(-q.r / 2, -q.r / 4, q.r, q.r / 2); g.restore(); }
+    if (e < 2000) requestAnimationFrame(step); else c.remove();
+  };
+  requestAnimationFrame(step);
+}
+
+// Trophies: computed from your data; D.settings.badges remembers which ones were already celebrated.
+function badgeList() {
+  const cur = current(), st = fuelStats(), out = [], kmNow = cur ? cur.km : 0;
+  const kms = [50000, 60000, 70000, 80000, 90000, 100000, 120000, 150000, 200000];
+  const nextKm = kms.find(k => k > kmNow);
+  for (const k of kms) if (k <= kmNow || k === nextKm) out.push({ id: 'km' + k, icon: (k / 1000) + 'K', name: `${num(k)} km club`, got: k <= kmNow });
+  for (const n of [1, 10, 25, 50, 100]) out.push({ id: 'fill' + n, icon: n + '×', name: n === 1 ? 'First fill-up' : `${n} fill-ups`, got: D.fuel.length >= n, tier: 'silver' });
+  for (const n of [1, 5, 10]) out.push({ id: 'svc' + n, icon: n === 1 ? '1st' : n + '×', name: n === 1 ? 'First service' : `${n} services`, got: D.services.length >= n, tier: 'silver' });
+  const per = Object.values(st.per);
+  out.push({ id: 'eco', icon: per.length ? num(Math.max(...per), 1) : 'km/L', name: per.length ? 'Best km/L' : 'Best economy', got: per.length > 0 });
+  out.push({ id: 'psi', icon: 'PSI', name: 'Pressure check', got: D.psi.length > 0, tier: 'silver' });
+  out.push({ id: 'docs', icon: 'OR', name: 'Papers ready', got: D.docs.length > 0 && D.docs.every(d => d.photos?.length), tier: 'silver' });
+  out.push({ id: 'backup', icon: '⇪', name: 'Backed up', got: !!D.settings.lastBackup, tier: 'silver' });
+  return out;
+}
+function trophyShelf() {
+  return `<div class="trophies">${badgeList().map(b => `<div class="tr ${b.got ? 'got' : 'locked'} ${b.tier || ''}"><i>${esc(b.icon)}</i>${esc(b.name)}</div>`).join('')}</div>`;
+}
+function checkBadges() {
+  const per = Object.values(fuelStats().per), st = fuelStats();
+  const earned = badgeList().filter(b => b.got && b.id !== 'eco').map(b => b.id);
+  // a new best km/L (3+ full tanks) is celebrated each time it improves
+  if (per.length >= 3 && st.last === Math.max(...per)) earned.push('best' + Math.round(st.last * 10));
+  if (!D.settings.badges) { D.settings.badges = earned; localStorage.setItem(KEY, JSON.stringify(D)); return; }
+  const fresh = earned.filter(id => !D.settings.badges.includes(id));
+  if (!fresh.length) return;
+  D.settings.badges.push(...fresh); localStorage.setItem(KEY, JSON.stringify(D));
+  const b = badgeList().find(x => x.id === fresh[0]);
+  setTimeout(() => { confetti(); toast(b ? `Trophy unlocked: ${b.name}` : `New best economy: ${num(st.last, 1)} km/L`); }, 500);
+}
+
+function tankCard() {
+  const fl = fuelLevel(), pct = fl ? fl.frac : 0, L = +D.car.tankLiters || 51;
+  const lv = !fl ? '' : pct < .1 ? 'over' : pct < .25 ? 'soon' : '';
+  return `<div class="tank-card"><div class="tank ${lv}" style="--lv:${(pct * 100).toFixed(1)}%" aria-hidden="true"><div class="liquid"><svg class="wave" viewBox="0 0 200 10" preserveAspectRatio="none"><path d="M0 5 Q25 0 50 5 T100 5 T150 5 T200 5 V10 H0Z"/></svg></div></div>
+    <div class="tank-info"><div class="label">Estimated in tank</div><b>${fl ? '~' + num(fl.left) + ' km' : '—'}</b><div class="xs">${fl ? `About ${Math.round(pct * 100)}% · ~${num(pct * L, 0)} L of ${L} L` : 'Log a full tank to start the estimate'}</div></div></div>`;
+}
+
+let scrollTick = false;
+addEventListener('scroll', () => {
+  if (scrollTick) return; scrollTick = true;
+  requestAnimationFrame(() => {
+    scrollTick = false;
+    const y = scrollY, st = document.querySelector('.stage');
+    if (st && !reduced) st.style.setProperty('--sp', Math.min(1, Math.max(0, y / 220)).toFixed(3));
+    $('#title').classList.toggle('compact', tab === 'home' && y > 260);
+  });
+}, { passive: true });
+
 /* ---------- rendering ---------- */
 function rowHTML(i) {
   let sub;
@@ -957,7 +1184,7 @@ function fuelLevel() {
 function heroGauges() {
   const fl = fuelLevel();
   const fuelG = fl
-    ? gauge({ cls: 'fuel ' + (fl.frac < .1 ? 'over' : fl.frac < .25 ? 'soon' : ''), pct: fl.frac, big: '~' + num(fl.left), unit: 'km left', label: 'Fuel', sub: `About ${Math.round(fl.frac * 100)}% of a tank`, act: 'fuel-new', ends: ['E', 'F'] })
+    ? gauge({ cls: 'fuel ' + (fl.frac < .1 ? 'over' : fl.frac < .25 ? 'soon' : ''), pct: fl.frac, big: '~' + num(fl.left), unit: 'km left', label: 'Fuel', sub: `About ${Math.round(fl.frac * 100)}% of a tank`, act: 'fuel-new', ends: ['E', 'F'], warn: fl.frac < .25 })
     : gauge({ cls: 'fuel', pct: 0, big: '—', unit: 'km left', label: 'Fuel', sub: 'Log a full tank to start', act: 'fuel-new', ends: ['E', 'F'] });
   const oil = D.tasks.find(t => t.id === 'oil'), oi = oil ? taskInfo(oil) : null;
   let oilG;
@@ -981,7 +1208,7 @@ function renderHome(anim) {
   const taskRow = i => swipeRow(rowHTML(i), { right: 'task-done', id: i.key });
   return `
   <section class="hero">
-    <div class="stage ${timeOfDay()}${anim ? ' go' : ''}" data-act="rev"><span class="hint">Tap</span>${CAR_HTML(c.name || 'My car')}</div>
+    <div class="stage ${timeOfDay()}${anim ? ' go' : ''}" data-act="rev"><button class="start" data-act="ignite" aria-label="Engine start"><span>ENGINE</span><b>START</b><span>STOP</span></button><i class="streak s1"></i><i class="streak s2"></i><i class="streak s3"></i><i class="streak s4"></i><div class="car-scroll">${CAR_HTML(c.name || 'My car')}</div></div>
     <div class="hero-body">
       <div class="hero-id">
         <div><h2>${esc(c.name || 'My car')}</h2>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}</div>
@@ -990,7 +1217,7 @@ function renderHome(anim) {
       <div class="gauges">${heroGauges()}</div>
       <div class="odo-row">
         <div><div class="label">Odometer</div>
-          <div class="odo" data-act="odo-inline"><span id="odo-num">${cur ? num(cur.km) : '—'}</span><small>km</small></div>
+          <div class="odo" data-act="odo-inline"><span id="odo-num">${cur ? odoDigits(cur.km) : '—'}</span><small>km</small></div>
           <div class="xs">${cur ? (odoAge === 0 ? 'Updated today' : `As of ${fdate(cur.date)}`) : 'No reading yet'} · tap the number to edit</div></div>
         <button class="btn small" data-act="odo">Update</button>
       </div>
@@ -1068,7 +1295,8 @@ function renderFuel() {
     months.push({ label: d.toLocaleDateString('en-PH', { month: 'long', year: 'numeric' }), short: d.toLocaleDateString('en-PH', { month: 'short' }), y: D.fuel.filter(e => e.date.startsWith(key)).reduce((s, e) => s + (+e.total || 0), 0) }); }
   return `
   <button class="btn" data-act="fuel-new">+ Log fill-up</button>
-  <div class="stats" style="margin-top:14px">
+  ${tankCard()}
+  <div class="stats">
     <div class="stat"><span>Average</span><b>${st.avg ? num(st.avg, 1) + ' km/L' : '—'}</b></div>
     <div class="stat"><span>Last full tank</span><b>${st.last ? num(st.last, 1) + ' km/L' : '—'}</b></div>
     <div class="stat"><span>Spent this month</span><b>${peso(st.month)}</b></div>
@@ -1118,6 +1346,12 @@ function renderCar() {
   <div class="sec">Emergency</div>
   <button class="btn alt" data-act="sos">Emergency contacts (${D.contacts.length})</button>
 
+  <div class="sec">Appearance</div>
+  <div class="swatches">${Object.entries(THEMES).map(([k, t]) => `<button class="sw-btn${(D.settings.theme || 'kodo') === k ? ' on' : ''}" data-act="theme" data-id="${k}" style="--c1:${t[0]};--c2:${t[1]}"><i></i>${t[3]}</button>`).join('')}</div>
+
+  <div class="sec">Trophies</div>
+  ${trophyShelf()}
+
   <div class="sec">Backup</div>
   <div class="card">
     <p style="margin:0 0 12px">${lb ? `Last backup: <b>${fdate(lb)}</b>` : 'Not backed up yet.'}<br><span class="muted" style="font-size:14px">Your data lives only on this phone. Save a backup to Files or iCloud Drive now and then.</span></p>
@@ -1141,7 +1375,7 @@ function render() {
   const anim = animNext && !reduced; animNext = false;
   $('#tabbar').hidden = false;
   $('#title').innerHTML = tab === 'home'
-    ? `<div class="brand"><div class="lock">${LOGO}<span class="word">KODO</span></div>${headerRight()}</div>`
+    ? `<div class="brand"><div class="lock">${LOGO}<span class="word">KODO</span><img class="mini-car" src="img/car-side.webp" alt="" data-act="to-top"></div>${headerRight()}</div>`
     : `<div class="brand"><h1>${TITLES[tab]}</h1><button class="sos" data-act="sos" aria-label="Emergency contacts">SOS</button></div>`;
   document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   $('#tab-ind').style.transform = `translateX(${TABS.indexOf(tab) * 100}%)`;
@@ -1153,9 +1387,14 @@ function render() {
   if (anim) {
     [...app.children].forEach((el, n) => { el.classList.add('rise'); el.style.setProperty('--i', n); });
     app.querySelectorAll('.row, .spec').forEach((el, n) => { el.classList.add('rise'); el.style.setProperty('--i', n + 3); });
-    const o = $('#odo-num'), cur = current();
-    if (o && cur) countUp(o, cur.km);
   }
+  const cur = current();
+  if (tab === 'home' && cur) {
+    const from = anim ? cur.km - 2500 : odoShown;
+    if (from != null && from !== cur.km) rollOdo(from, cur.km);
+    odoShown = cur.km;
+  }
+  $('#title').classList.toggle('compact', tab === 'home' && scrollY > 260);
 }
 $('#app').addEventListener('animationend', e => { if (e.animationName === 'rise') e.target.classList.remove('rise'); });
 function countUp(el, to) {
@@ -1163,7 +1402,12 @@ function countUp(el, to) {
   const step = t => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 4); el.textContent = num(Math.round(from + (to - from) * e)); if (p < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
-function go(t) { if (t === tab) return window.scrollTo({ top: 0, behavior: 'smooth' }); tab = t; animNext = true; render(); window.scrollTo(0, 0); }
+function go(t) {
+  if (t === tab) return window.scrollTo({ top: 0, behavior: 'smooth' });
+  const dir = TABS.indexOf(t) > TABS.indexOf(tab) ? 'from-r' : 'from-l';
+  tab = t; animNext = true; render(); window.scrollTo(0, 0);
+  if (!reduced) { const app = $('#app'); app.classList.remove('from-r', 'from-l'); void app.offsetWidth; app.classList.add(dir); }
+}
 
 /* ---------- sheets ---------- */
 let sheetSave = null, sheetDelete = null;
@@ -1222,7 +1466,7 @@ function serviceSheet(id, pre) {
       const o = { id: v.id, date: f.get('date'), km: numOrNull(f.get('km')), shop: f.get('shop').trim(), tasks: f.getAll('tasks'), other: f.get('other').trim(), cost: numOrNull(f.get('cost')), notes: f.get('notes').trim(), photos: [...svcPhotos] };
       if (!o.tasks.length && !o.other && !o.notes && !o.photos.length) { alert('Tick what was done, or describe it under Other work.'); return false; }
       if (s) Object.assign(s, o); else D.services.push(o);
-      save(); toast('Service saved');
+      save(); toast('Service saved'); celebrate('check');
     },
     onDelete: s ? () => { if (!confirm('Delete this service entry?')) return false; D.services = D.services.filter(x => x.id !== id); save(); } : null
   });
@@ -1275,7 +1519,7 @@ function fuelSheet(id) {
       D.settings = D.settings || {};
       if (o.price) D.settings.lastPrice = o.price;
       if (o.station) D.settings.lastStation = o.station;
-      save(); toast('Fill-up saved');
+      save(); toast('Fill-up saved'); celebrate('fuel');
     },
     onDelete: e ? () => { if (!confirm('Delete this fill-up?')) return false; D.fuel = D.fuel.filter(x => x.id !== id); save(); } : null
   });
@@ -1496,6 +1740,17 @@ document.addEventListener('click', e => {
     case 'update': return checkUpdate();
     case 'tip': return showTip(el);
     case 'noop': return;
+    case 'to-top': return window.scrollTo({ top: 0, behavior: 'smooth' });
+    case 'theme': D.settings.theme = id; applyTheme(); save(); return toast(`Theme: ${THEMES[id][3]}`);
+    case 'ignite': {
+      const st = el.closest('.stage'), g = $('.gauges'), cur = current();
+      el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1500);
+      if (reduced) return;
+      st.classList.remove('go', 'rev'); void st.offsetWidth; st.classList.add('rev');
+      if (g) { g.classList.remove('sweep'); void g.offsetWidth; g.classList.add('sweep'); }
+      if (cur) rollOdo(0, cur.km);
+      return;
+    }
     case 'tab-car': return go('car');
     case 'sos': return sosSheet();
     case 'sos-edit': return contactsSheet();
@@ -1583,7 +1838,16 @@ $('#file').addEventListener('change', async e => {
   if (f) importText(await f.text());
 });
 
+applyTheme();
+const showSplash = !reduced && !sessionStorage.getItem('kodo-splash');
+if (showSplash) { animNext = false; sessionStorage.setItem('kodo-splash', '1'); }
 render();
+if (!D.settings.badges) checkBadges();
+if (showSplash) setTimeout(() => {
+  $('#splash').classList.add('out'); animNext = true; render();
+  setTimeout(() => $('#splash')?.remove(), 600);
+}, 1450);
+else $('#splash')?.remove();
 
 /* ---------- updates ---------- */
 // When a new version's worker takes over, reload so it shows right away
