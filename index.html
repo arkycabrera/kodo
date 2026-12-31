@@ -3,106 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b0d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="KODO">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icons/logo.svg">
 <title>KODO</title>
 <style>
-:root{--bg:#f2f2f7;--card:#fff;--text:#111114;--muted:#6c6c74;--line:#e4e4e9;--track:#e8e8ed;--accent:#c8102e;--ok:#1f9d55;--warn:#d98200;--bad:#d32f2f;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#0d0d0f;--card:#1b1b1e;--text:#f2f2f4;--muted:#9b9ba3;--line:#2b2b30;--track:#2b2b30;--accent:#ff4d5e;--ok:#34c472;--warn:#f0a020;--bad:#ff5a52}}
+:root{
+  --bg:#0a0b0d;--s1:#141619;--s2:#1c1f24;--s3:#262a30;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
+  --text:#f4f5f7;--muted:#8a9099;--accent:#ff3b4e;--accent2:#ff6b3d;
+  --ok:#35d07f;--warn:#ffb224;--bad:#ff5b5f;
+  --out:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
-header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:calc(env(safe-area-inset-top) + 12px) 22px 10px}
-header.top h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.02em}
-main{padding:4px 16px calc(100px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
-.card{background:var(--card);border-radius:16px;padding:16px;margin:0 0 14px}
-.sec{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:24px 6px 8px;font-weight:600}
-.hint{color:var(--muted);font-size:14px;margin:6px 4px 12px}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;color:var(--text);
+  background:radial-gradient(900px 500px at 50% -180px,#1d2027 0%,transparent 70%),var(--bg);background-repeat:no-repeat;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+
+/* header */
+header.top{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top) + 12px) 20px 12px;
+  background:linear-gradient(var(--bg) 55%,rgba(10,11,13,0));}
+header.top h1{margin:0;font-size:32px;font-weight:800;letter-spacing:-.03em}
+.brand{display:flex;align-items:center;justify-content:space-between}
+.brand .lock{display:flex;align-items:center;gap:12px}
+.mark{height:30px;width:auto;display:block}
+.mark .ink{stroke:var(--text)}.mark .dk{stroke:var(--accent)}
+.brand .word{font-size:12px;font-weight:800;letter-spacing:.42em;color:var(--muted)}
+.brand .date{font-size:13px;font-weight:600;color:var(--muted)}
+
+main{padding:2px 16px calc(120px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+
+/* hero */
+.hero{position:relative;border-radius:28px;overflow:hidden;margin-bottom:14px;
+  background:linear-gradient(180deg,#1b1e23 0%,#121418 100%);border:1px solid var(--line);
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+.stage{position:relative;height:178px;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 88%,rgba(255,255,255,.13),transparent 70%)}
+.stage::after{content:"";position:absolute;left:8%;right:8%;bottom:26px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}
+.stage .hint{position:absolute;top:12px;right:14px;font-size:11px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.28);text-transform:uppercase;z-index:1}
+.car{position:absolute;left:50%;bottom:10px;width:min(92%,400px);margin-left:calc(min(92%,400px) / -2);overflow:visible;z-index:1}
+.car .spin{transform-box:fill-box;transform-origin:center}
+.car .body{transform-box:view-box;transform-origin:210px 125px}
+.car .shine{transform-box:view-box;transform:translateX(-140px) skewX(-20deg)}
+.car .beam{opacity:0}
+.car .streaks{opacity:0}
+.car .lamp{animation:lamp 3.2s ease-in-out infinite}
+.stage.go .car{animation:carIn .85s cubic-bezier(.2,.75,.25,1) both}
+.stage.go .spin{animation:spinIn .85s cubic-bezier(.2,.75,.25,1) both}
+.stage.go .body{animation:squat .55s .6s var(--spring) both}
+.stage.go .streaks{animation:streaks .8s ease-out both}
+.stage.go .beam{animation:flash .7s .7s both}
+.stage .shine{animation:shine 7s 1.4s infinite}
+.stage.rev .car{animation:rev .5s var(--out)}
+.stage.rev .spin{animation:spin1 .5s var(--out)}
+.stage.rev .body{animation:lift .55s var(--spring)}
+.stage.rev .beam{animation:flash .55s .05s}
+@keyframes carIn{0%{transform:translateX(-130%)}65%{transform:translateX(2.5%)}82%{transform:translateX(-.6%)}100%{transform:none}}
+@keyframes spinIn{from{transform:rotate(-1080deg)}to{transform:none}}
+@keyframes squat{0%{transform:none}35%{transform:rotate(1.3deg)}70%{transform:rotate(-.5deg)}100%{transform:none}}
+@keyframes lift{0%{transform:none}30%{transform:rotate(-1.3deg)}65%{transform:rotate(.5deg)}100%{transform:none}}
+@keyframes streaks{0%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-60px)}}
+@keyframes flash{0%{opacity:0}15%{opacity:1}35%{opacity:.15}55%{opacity:.9}100%{opacity:0}}
+@keyframes shine{0%{transform:translateX(-140px) skewX(-20deg)}14%,100%{transform:translateX(520px) skewX(-20deg)}}
+@keyframes rev{0%{transform:none}22%{transform:translateX(-2.2%)}58%{transform:translateX(3%)}100%{transform:none}}
+@keyframes spin1{from{transform:rotate(-400deg)}to{transform:none}}
+@keyframes lamp{0%,100%{opacity:1}50%{opacity:.82}}
+.hero-body{padding:4px 20px 20px}
+.hero-id{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hero h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.hero .sub{color:var(--muted);font-size:14px;margin-top:4px}
+.plate{flex:none;border:1.5px solid rgba(255,255,255,.55);border-radius:7px;padding:3px 9px;font:700 13px/1.3 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.1em;background:rgba(255,255,255,.04)}
+.odo-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.label{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.odo{font-size:38px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.05;margin-top:2px}
+.odo small{font-size:15px;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
+.xs{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* generic */
+.card{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:16px;margin:0 0 14px}
+.sec{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:26px 6px 10px;font-weight:700}
+.hint{color:var(--muted);font-size:13px;margin:6px 6px 14px;line-height:1.45}
 .muted{color:var(--muted)}
-.hero h2{margin:0;font-size:22px;letter-spacing:-.01em}
-.hero .sub{color:var(--muted);font-size:15px;margin-top:2px}
-.plate{display:inline-block;margin-top:10px;border:2px solid var(--text);border-radius:6px;padding:2px 10px;font:700 15px/1.3 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.08em}
-.odo-wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.odo-label{font-size:13px;color:var(--muted);font-weight:600}
-.odo{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
-.odo small{font-size:16px;font-weight:600;color:var(--muted)}
-.btn{appearance:none;-webkit-appearance:none;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:600;background:var(--accent);color:#fff;width:100%;cursor:pointer;text-align:center}
-.btn.alt{background:var(--track);color:var(--text)}
-.btn.danger{background:none;color:var(--bad);margin-top:8px}
-.btn.small{width:auto;padding:9px 14px;font-size:15px}
+.btn{appearance:none;-webkit-appearance:none;border:0;border-radius:16px;padding:14px 16px;font-weight:700;width:100%;cursor:pointer;text-align:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 24px -10px rgba(255,59,78,.7);
+  transition:transform .12s var(--out),filter .12s}
+.btn:active,.row:active,.spec:active,.tile:active{transform:scale(.97)}
+.btn:active{filter:brightness(1.1)}
+.btn.alt{background:var(--s2);color:var(--text);box-shadow:none;border:1px solid var(--line)}
+.btn.danger{background:none;color:var(--bad);box-shadow:none;margin-top:8px}
+.btn.small{width:auto;padding:10px 18px;font-size:15px;border-radius:999px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .two .btn{margin-bottom:14px}
-.list{background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:14px}
-.row{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 16px;font:inherit;color:inherit;cursor:pointer}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.tile{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:var(--s1);border:1px solid var(--line);cursor:pointer;text-align:left;font-weight:700;transition:transform .12s var(--out)}
+.tile i{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(255,59,78,.14);color:var(--accent);font-style:normal}
+.tile svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+
+.list{background:var(--s1);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:14px}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 16px;cursor:pointer;transition:transform .12s var(--out),background .12s}
+.row:active{background:rgba(255,255,255,.03)}
 .row:last-child{border-bottom:0}
 .row-top{display:flex;align-items:center;gap:10px}
-.row-name{flex:1;font-weight:600}
-.row-right{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
-.chev{color:var(--muted);font-size:20px;line-height:1}
-.row-sub{color:var(--muted);font-size:14px;margin:2px 0 0 20px}
+.row-name{flex:1;font-weight:650;font-weight:600}
+.row-right{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.chev{color:var(--muted);font-size:20px;line-height:1;opacity:.6}
+.row-sub{color:var(--muted);font-size:13px;margin:3px 0 0 20px;line-height:1.4}
 .row.plain .row-sub{margin-left:0}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
-.dot.ok,.bar i.ok{background:var(--ok)}.dot.soon,.bar i.soon{background:var(--warn)}.dot.over,.bar i.over{background:var(--bad)}
+.dot.ok{background:var(--ok);box-shadow:0 0 10px rgba(53,208,127,.6)}
+.dot.soon{background:var(--warn);box-shadow:0 0 10px rgba(255,178,36,.6)}
+.dot.over{background:var(--bad);box-shadow:0 0 10px rgba(255,91,95,.7)}
 .dot.unknown{background:transparent;border:2px solid var(--muted)}
-.bar{height:6px;border-radius:3px;background:var(--track);margin:9px 0 2px 20px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:3px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{background:var(--track);border-radius:20px;padding:2px 10px;font-size:13px}
+.bar{height:5px;border-radius:3px;background:rgba(255,255,255,.07);margin:10px 0 2px 20px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;transform-origin:left}
+.bar i.ok{background:linear-gradient(90deg,#22a865,#4fe597)}
+.bar i.soon{background:linear-gradient(90deg,#e08a00,#ffc548)}
+.bar i.over{background:linear-gradient(90deg,#e0303a,#ff7a6b)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--s3);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.stat{background:var(--card);border-radius:16px;padding:14px}
-.stat b{display:block;font-size:24px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.stat span{font-size:13px;color:var(--muted);font-weight:600}
-.spec{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.stat b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:4px}
+.stat span{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.spec{display:flex;justify-content:space-between;gap:16px;padding:13px 16px;border:0;border-bottom:1px solid var(--line);width:100%;background:none;text-align:left;cursor:pointer;transition:transform .12s var(--out)}
 .spec:last-child{border-bottom:0}
-.spec span{color:var(--muted);flex:none}
-.spec b{text-align:right;font-weight:600;word-break:break-word}
-.nag{display:flex;gap:12px;align-items:center;border:1px solid var(--warn)}
-.nag p{margin:0;flex:1;font-size:15px}
+.spec span{color:var(--muted);flex:none;font-size:15px}
+.spec b{text-align:right;font-weight:600;word-break:break-word;font-size:15px}
+.nag{display:flex;gap:12px;align-items:center;background:rgba(255,178,36,.07);border-color:rgba(255,178,36,.22)}
+.nag p{margin:0;flex:1;font-size:14px;line-height:1.4}
 details summary{list-style:none;cursor:pointer}
 details summary::-webkit-details-marker{display:none}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.tabbar button{flex:1;max-width:160px;background:none;border:0;color:var(--muted);font:600 11px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer}
-.tabbar button.on{color:var(--accent)}
-.tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.empty{text-align:center;color:var(--muted);padding:28px 16px;font-size:15px}
+.welcome h2{margin:0 0 8px}.welcome p{margin:0 0 16px;color:var(--muted)}.welcome .btn{margin-bottom:10px}
+
+/* floating tab bar */
+.tabbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 28px),420px);z-index:10;
+  display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:28px;
+  background:rgba(26,28,33,.72);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  border:1px solid var(--line2);box-shadow:0 12px 34px rgba(0,0,0,.55)}
+.tab-ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 4);border-radius:22px;background:rgba(255,255,255,.09);transition:transform .38s var(--spring)}
+.tabbar button{position:relative;z-index:1;background:none;border:0;color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.02em;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;cursor:pointer;transition:color .2s,transform .12s var(--out)}
+.tabbar button:active{transform:scale(.9)}
+.tabbar button.on{color:var(--text)}
+.tabbar button.on svg{stroke:var(--accent)}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+
+/* sheet */
 .sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet[hidden]{display:none}
-.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}
-.sheet-card{position:relative;background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:16px 16px 0 0;padding:0 16px calc(24px + env(safe-area-inset-bottom));animation:up .22s ease-out}
-@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
-.sheet-head{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0;z-index:1}
-.sheet-head h2{font-size:17px;margin:0;text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.link{background:none;border:0;color:var(--accent);font:inherit;padding:4px;cursor:pointer;min-width:60px;text-align:left}
-.link.strong{font-weight:700;text-align:right}
-.info{font-size:15px;line-height:1.6}
-label{display:block;font-size:13px;color:var(--muted);margin:0 0 12px;font-weight:600}
-input,select,textarea{display:block;width:100%;min-height:46px;margin-top:6px;font:16px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;-webkit-appearance:none;appearance:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:fade .2s ease-out}
+.sheet-card{position:relative;background:#121418;border:1px solid var(--line2);border-bottom:0;width:100%;max-width:640px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;
+  border-radius:28px 28px 0 0;padding:0 16px calc(24px + env(safe-area-inset-bottom));animation:up .34s var(--out)}
+.sheet-card::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);margin:8px auto 0}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}}
+.sheet-head{position:sticky;top:0;background:#121418;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 14px;z-index:1}
+.sheet-head h2{font-size:17px;font-weight:700;margin:0;text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link{background:none;border:0;color:var(--muted);padding:4px;cursor:pointer;min-width:64px;text-align:left;font-weight:600}
+.link.strong{color:var(--accent);font-weight:800;text-align:right}
+.info{font-size:15px;line-height:1.65;background:var(--s2)}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 12px;font-weight:700;letter-spacing:.02em}
+input,select,textarea{display:block;width:100%;min-height:48px;margin-top:6px;font:16px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--text);background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
 textarea{resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.checks{background:var(--card);border-radius:12px;overflow:hidden}
-.checks label{display:flex;gap:12px;align-items:center;color:var(--text);font-weight:400;font-size:16px;padding:11px 12px;margin:0;border-bottom:1px solid var(--line)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:rgba(255,59,78,.7);box-shadow:0 0 0 4px rgba(255,59,78,.15)}
+.checks{background:var(--s2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.checks label{display:flex;gap:12px;align-items:center;color:var(--text);font-weight:500;font-size:16px;padding:12px 14px;margin:0;border-bottom:1px solid var(--line);letter-spacing:0}
 .checks label:last-child{border-bottom:0}
-input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--accent);-webkit-appearance:checkbox;appearance:auto}
-.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:22px;font-weight:600;font-size:15px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.show{opacity:1}
-.empty{text-align:center;color:var(--muted);padding:28px 16px}
-.welcome h2{margin:0 0 8px}
-.welcome p{margin:0 0 16px;color:var(--muted)}
-.welcome .btn{margin-bottom:10px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--accent);-webkit-appearance:checkbox;appearance:auto;box-shadow:none}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:rgba(244,245,247,.95);color:#0a0b0d;padding:10px 18px;border-radius:22px;font-weight:700;font-size:14px;z-index:30;opacity:0;transition:opacity .2s,transform .3s var(--spring);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* entrance */
+.anim .rise{animation:rise .5s var(--out) both;animation-delay:calc(var(--i,0) * 40ms + 80ms)}
+.anim .bar i{animation:barIn 1s var(--out) both;animation-delay:calc(var(--i,0) * 40ms + 350ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes barIn{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><h1 id="title">KODO</h1></header>
+<header class="top" id="title"></header>
 <main id="app"></main>
 
 <nav class="tabbar" id="tabbar">
+  <span class="tab-ind" id="tab-ind"></span>
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button data-tab="service"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.8 1.8 0 0 0 2.6 2.6l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.5 2.5-2.3-.5-.5-2.3z"/></svg>Service</button>
   <button data-tab="fuel"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>Fuel</button>
@@ -246,6 +336,57 @@ function allItems() {
     .sort((a, b) => RANK[a.level] - RANK[b.level] || b.pct - a.pct);
 }
 
+/* ---------- artwork ---------- */
+const LOGO = `<svg class="mark" viewBox="6 0 206 96" aria-label="KODO"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ink" d="M18 22H86V78H18" stroke-width="13"/><path class="ink" d="M128 16V84M128 44L170 64" stroke-width="13"/>
+  <path class="dk" d="M170 12L177 28M190 8L197 24" stroke-width="9"/></g></svg>`;
+
+// Generic silver sedan, side view, facing right. Wheels at x=100 and x=318.
+const BODY = 'M42 122 C34 120 31 110 33 102 L37 89 C39 83 46 80 56 79 L118 76 C140 60 160 46 190 42 C220 38 250 38 270 42 C292 50 310 62 326 72 C350 75 378 80 392 86 C400 90 403 100 401 108 C399 116 394 121 386 122 L351 122 A33 33 0 0 0 285 122 L133 122 A33 33 0 0 0 67 122 Z';
+const wheel = x => `<g transform="translate(${x} 117)">
+  <circle r="25" fill="#101215"/><circle r="22.5" fill="none" stroke="#2b2f35" stroke-width="2"/>
+  <g class="spin"><circle r="17.5" fill="url(#rim)"/>
+    ${[0, 72, 144, 216, 288].map(a => `<path d="M0 -5 L-4.2 -15.5 L4.2 -15.5 Z" fill="#23272d" transform="rotate(${a + 36})"/>`).join('')}
+    <circle r="17.5" fill="none" stroke="#6f767e" stroke-width="1"/><circle r="4.5" fill="#dfe3e7" stroke="#59606a"/></g></g>`;
+const CAR_SVG = `<svg class="car" viewBox="0 0 420 160" role="img" aria-label="Your car">
+<defs>
+  <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fbfcfd"/><stop offset=".28" stop-color="#e1e5e9"/><stop offset=".5" stop-color="#b6bcc3"/>
+    <stop offset=".52" stop-color="#9ba2aa"/><stop offset=".8" stop-color="#6c737b"/><stop offset="1" stop-color="#3f444b"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d4856"/><stop offset="1" stop-color="#0b0f14"/></linearGradient>
+  <linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="rim" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f1f3f5"/><stop offset=".6" stop-color="#9ea5ad"/><stop offset="1" stop-color="#5a6068"/></radialGradient>
+  <linearGradient id="beamg" x1="0" x2="1"><stop offset="0" stop-color="#eaf4ff" stop-opacity=".85"/><stop offset="1" stop-color="#eaf4ff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="streakg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+  <filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="glow" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="bodyclip"><path d="${BODY}"/></clipPath>
+</defs>
+<ellipse cx="214" cy="143" rx="182" ry="8" fill="#000" opacity=".75" filter="url(#soft)"/>
+<g class="streaks" stroke="url(#streakg)" stroke-width="2.2" stroke-linecap="round"><path d="M-50 66 H18"/><path d="M-80 90 H8"/><path d="M-40 112 H26"/></g>
+<path class="beam" d="M393 93 L480 70 L480 122 Z" fill="url(#beamg)"/>
+<g class="body">
+  <path d="M67 122 A33 33 0 0 1 133 122 Z M285 122 A33 33 0 0 1 351 122 Z" fill="#07080a"/>
+  <path d="${BODY}" fill="url(#paint)"/>
+  <path d="M128 76 C148 62 168 52 192 48 C220 44 248 44 268 48 C287 55 301 64 313 72 Z" fill="url(#glass)"/>
+  <path d="M232 45.5 L229.5 75" stroke="#aeb4bb" stroke-width="5"/>
+  <path d="M150 66 C170 56 190 51 214 49" stroke="#fff" stroke-opacity=".16" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M58 93 C150 88 262 86 384 93" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" fill="none"/>
+  <path d="M140 113 H282" stroke="#353a40" stroke-width="2" opacity=".7"/>
+  <rect x="196" y="84" width="14" height="3" rx="1.5" fill="#5d636b"/><rect x="262" y="84" width="14" height="3" rx="1.5" fill="#5d636b"/>
+  <path d="M301 70 L314 65 L317 74 L303 75 Z" fill="#2a3038"/>
+  <path d="M374 113 H396" stroke="#16191d" stroke-width="5" stroke-linecap="round"/>
+  <path class="lamp" d="M371 88 L395 92 L393 98 L368 94 Z" fill="#eef7ff" filter="url(#glow)"/>
+  <path d="M36 90 L58 88 L57 95 L35 97 Z" fill="#ff2a3c" filter="url(#glow)"/>
+  <g clip-path="url(#bodyclip)"><rect class="shine" x="0" y="20" width="56" height="120" fill="url(#sheen)"/></g>
+</g>
+${wheel(100)}${wheel(318)}
+</svg>`;
+const ICON = {
+  wrench: '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.8 1.8 0 0 0 2.6 2.6l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.5 2.5-2.3-.5-.5-2.3z"/></svg>',
+  fuel: '<svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>',
+};
+
 /* ---------- rendering ---------- */
 function rowHTML(i) {
   let sub;
@@ -268,40 +409,45 @@ function rowHTML(i) {
 }
 
 function renderWelcome() {
-  $('#title').textContent = 'KODO';
+  $('#title').innerHTML = `<div class="brand"><div class="lock">${LOGO}<span class="word">KODO</span></div></div>`;
   $('#tabbar').hidden = true;
   $('#app').innerHTML = `<div class="card welcome">
     <h2>Welcome</h2>
     <p>Track maintenance, fuel and paperwork for your car. Everything is saved only on this phone.</p>
     <button class="btn" data-act="import-file">Import backup file</button>
     <button class="btn alt" data-act="import-paste">Paste backup text</button>
-    <button class="btn alt" data-act="start-empty">Start empty</button>
-  </div>
-  <p class="hint">On iPhone, add this page to your Home Screen first (Share → Add to Home Screen), then import from the Home Screen app. Safari and the Home Screen app keep separate data.</p>`;
+  </div>`;
 }
 
-function renderHome() {
+function renderHome(anim) {
   const c = D.car, cur = current();
-  const sub = [[c.year, c.make, c.model].filter(Boolean).join(' '), c.color].filter(Boolean).join(' · ');
+  const sub = [[c.year, c.model ? (c.make ? c.make + ' ' : '') + c.model : c.make].filter(Boolean).join(' '), c.color].filter(Boolean).join(' · ');
   const items = allItems(), known = items.filter(i => i.level !== 'unknown'), unknown = items.filter(i => i.level === 'unknown');
   const lb = D.settings?.lastBackup, needBackup = (D.services.length + D.fuel.length + D.odo.length) > 0 && (!lb || daysUntil(lb) < -30);
   const odoAge = cur ? -daysUntil(cur.date) : null;
   return `
-  <div class="card hero">
-    <h2>${esc(c.name || 'My car')}</h2>
-    ${sub ? `<div class="sub">${esc(sub)}</div>` : ''}
-    ${c.plate ? `<div class="plate">${esc(c.plate)}</div>` : ''}
-    <div class="odo-wrap">
-      <div><div class="odo-label">ODOMETER</div>
-        <div class="odo">${cur ? num(cur.km) : '—'} <small>km</small></div>
-        <div class="muted" style="font-size:13px">${cur ? (odoAge === 0 ? 'Updated today' : `As of ${fdate(cur.date)}`) : 'No reading yet'}</div></div>
-      <button class="btn small" data-act="odo">Update</button>
+  <section class="hero">
+    <div class="stage${anim ? ' go' : ''}" data-act="rev"><span class="hint">Tap</span>${CAR_SVG}</div>
+    <div class="hero-body">
+      <div class="hero-id">
+        <div><h2>${esc(c.name || 'My car')}</h2>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}</div>
+        ${c.plate ? `<div class="plate">${esc(c.plate)}</div>` : ''}
+      </div>
+      <div class="odo-row">
+        <div><div class="label">Odometer</div>
+          <div class="odo"><span id="odo-num">${cur ? num(cur.km) : '—'}</span><small>km</small></div>
+          <div class="xs">${cur ? (odoAge === 0 ? 'Updated today' : `As of ${fdate(cur.date)}`) : 'No reading yet'}</div></div>
+        <button class="btn small" data-act="odo">Update</button>
+      </div>
     </div>
-  </div>
+  </section>
   ${!c.plate || !c.mvFile ? `<div class="card nag"><p>Add your plate and MV file number. They're saved only on this phone.</p><button class="btn small" data-act="car-edit">Add</button></div>` : ''}
   ${cur && odoAge > 14 ? `<p class="hint">Your last reading is ${dur(odoAge)} old. Update it so the km countdowns stay accurate.</p>` : ''}
   ${needBackup ? `<div class="card nag"><p>${lb ? `Last backup ${fdate(lb)}.` : 'Not backed up yet.'} Save a copy to Files or iCloud Drive.</p><button class="btn small" data-act="export">Back up</button></div>` : ''}
-  <div class="two"><button class="btn alt" data-act="service-new">+ Service</button><button class="btn alt" data-act="fuel-new">+ Fuel</button></div>
+  <div class="tiles">
+    <button class="tile" data-act="service-new"><i>${ICON.wrench}</i><span>Service<small>Log a visit</small></span></button>
+    <button class="tile" data-act="fuel-new"><i>${ICON.fuel}</i><span>Fuel<small>Log a fill-up</small></span></button>
+  </div>
   <div class="sec">Coming up</div>
   <div class="list">${known.map(rowHTML).join('') || '<div class="empty">Nothing scheduled yet.</div>'}</div>
   ${unknown.length ? `<details><summary class="sec">Not logged yet (${unknown.length}) ›</summary><div class="list">${unknown.map(rowHTML).join('')}</div></details>` : ''}
@@ -383,15 +529,35 @@ function renderCar() {
   </div>`;
 }
 
-const TITLES = { home: 'KODO', service: 'Service', fuel: 'Fuel', car: 'My Car' };
+const TABS = ['home', 'service', 'fuel', 'car'];
+const TITLES = { service: 'Service', fuel: 'Fuel', car: 'My Car' };
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let animNext = true;
 function render() {
   if (!D) return renderWelcome();
+  const anim = animNext && !reduced; animNext = false;
   $('#tabbar').hidden = false;
-  $('#title').textContent = TITLES[tab];
+  $('#title').innerHTML = tab === 'home'
+    ? `<div class="brand"><div class="lock">${LOGO}<span class="word">KODO</span></div><span class="date">${new Date().toLocaleDateString('en-PH', { weekday: 'short', month: 'short', day: 'numeric' })}</span></div>`
+    : `<h1>${TITLES[tab]}</h1>`;
   document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  $('#app').innerHTML = { home: renderHome, service: renderService, fuel: renderFuel, car: renderCar }[tab]();
+  $('#tab-ind').style.transform = `translateX(${TABS.indexOf(tab) * 100}%)`;
+  const app = $('#app');
+  app.classList.toggle('anim', anim);
+  app.innerHTML = { home: renderHome, service: renderService, fuel: renderFuel, car: renderCar }[tab](anim);
+  if (anim) {
+    [...app.children].forEach((el, n) => { el.classList.add('rise'); el.style.setProperty('--i', n); });
+    app.querySelectorAll('.row, .spec').forEach((el, n) => { el.classList.add('rise'); el.style.setProperty('--i', n + 3); });
+    const o = $('#odo-num'), cur = current();
+    if (o && cur) countUp(o, cur.km);
+  }
 }
-function go(t) { tab = t; render(); window.scrollTo(0, 0); }
+function countUp(el, to) {
+  const from = Math.max(0, to - 2500), t0 = performance.now(), d = 900;
+  const step = t => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 4); el.textContent = num(Math.round(from + (to - from) * e)); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function go(t) { if (t === tab) return window.scrollTo({ top: 0, behavior: 'smooth' }); tab = t; animNext = true; render(); window.scrollTo(0, 0); }
 
 /* ---------- sheets ---------- */
 let sheetSave = null, sheetDelete = null;
@@ -623,7 +789,7 @@ document.addEventListener('click', e => {
     case 'export': return exportBackup();
     case 'import-file': return $('#file').click();
     case 'import-paste': return pasteSheet();
-    case 'start-empty': D = blank(); return save();
+    case 'rev': { if (reduced) return; el.classList.remove('go', 'rev'); void el.offsetWidth; el.classList.add('rev'); return; }
     case 'ics': return icsExport();
   }
 });
