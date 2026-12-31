@@ -168,8 +168,29 @@ const CAR_FIELDS = [
 ];
 
 const blank = () => ({ schema: 1, car: { name: 'My car' }, odo: [], services: [], fuel: [], tasks: structuredClone(DEFAULT_TASKS), reminders: [], settings: { lastBackup: null } });
+// Starting data for this car. Plate and MV file no. are left out on purpose:
+// this code is public, so those are typed into the app and stay on the phone.
+const SEED = {
+  schema: 1,
+  car: {
+    name: 'Mazda 3', year: 2015, make: 'Mazda', model: '3 Sedan', color: 'Metallic Silver',
+    oil: 'SAE 0W-40 Shell Helix Ultra', atf: 'Mazda ATF-FZ', tireSize: '205/60R16', tirePsi: '34 PSI (all tires)',
+    wipers: '24" driver / 18" passenger', battery: 'Amaron FLO 85D23L (1SMF), installed Jun 9, 2025', tankRange: 482,
+  },
+  odo: [{ id: 'odo1', date: '2026-10-06', km: 67000 }],
+  services: [{ id: 'svc1', date: '2026-10-06', km: 67000, shop: 'Shell C5', tasks: ['oil'], other: 'PMS', cost: null, notes: 'Shell Helix Ultra SAE 0W-40' }],
+  fuel: [],
+  tasks: DEFAULT_TASKS,
+  reminders: [
+    { id: 'batt', name: 'Battery warranty ends', due: '2027-03-09', repeat: 0, note: 'Amaron FLO 85D23L, installed Jun 9, 2025, 21-month warranty. Have it tested before this date.' },
+    { id: 'reg', name: 'LTO registration renewal', due: '2027-10-22', repeat: 12, note: 'Plate ends in 0: October, last week (Oct 22-31). Check against your OR/CR.' },
+  ],
+  settings: { lastBackup: null },
+};
 function load() { try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch { return null; } }
+const isEmpty = d => !d || (!d.odo?.length && !d.services?.length && !d.fuel?.length && !d.reminders?.length && !d.car?.make);
 let D = load();
+if (isEmpty(D)) { D = structuredClone(SEED); localStorage.setItem(KEY, JSON.stringify(D)); }
 let tab = 'home';
 function save() { localStorage.setItem(KEY, JSON.stringify(D)); render(); }
 
@@ -277,6 +298,7 @@ function renderHome() {
       <button class="btn small" data-act="odo">Update</button>
     </div>
   </div>
+  ${!c.plate || !c.mvFile ? `<div class="card nag"><p>Add your plate and MV file number. They're saved only on this phone.</p><button class="btn small" data-act="car-edit">Add</button></div>` : ''}
   ${cur && odoAge > 14 ? `<p class="hint">Your last reading is ${dur(odoAge)} old. Update it so the km countdowns stay accurate.</p>` : ''}
   ${needBackup ? `<div class="card nag"><p>${lb ? `Last backup ${fdate(lb)}.` : 'Not backed up yet.'} Save a copy to Files or iCloud Drive.</p><button class="btn small" data-act="export">Back up</button></div>` : ''}
   <div class="two"><button class="btn alt" data-act="service-new">+ Service</button><button class="btn alt" data-act="fuel-new">+ Fuel</button></div>
