@@ -2,7 +2,7 @@
 // The page (index.html) is fetched from the network first, so updates show on the next open;
 // the cached copy is only used when offline. Other files are served from cache and refreshed in the background.
 // Keep VERSION in step with APP_VERSION in index.html.
-const VERSION = 10;
+const VERSION = 11;
 const CACHE = 'kodo-v' + VERSION;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/kodo-180.png', './icons/kodo-192.png', './icons/kodo-512.png', './icons/logo.svg', './img/car-side.webp', './img/rim-front.webp', './img/rim-rear.webp'];
 
