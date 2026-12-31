@@ -5,18 +5,20 @@
       <stop offset=".55" stop-color="#131519"/>
       <stop offset="1" stop-color="#08090b"/>
     </radialGradient>
-    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="90">
       <stop offset="0" stop-color="#ffffff"/>
       <stop offset=".55" stop-color="#e4e7eb"/>
       <stop offset="1" stop-color="#a9b0b8"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" fill="url(#bg)"/>
-  <!-- コ (ko) + ド (do) -->
+  <!-- こ (ko) + ど (do), hiragana -->
   <g transform="translate(44 120) scale(2)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M18 22H86V78H18" stroke="url(#silver)" stroke-width="13"/>
-    <path d="M128 16V84M128 44L170 64" stroke="url(#silver)" stroke-width="13"/>
-    <path d="M170 12L177 28M190 8L197 24" stroke="#ff3b4e" stroke-width="9"/>
+    <path d="M28 27C44 27 58 25 70 21C69 27 66 31 60 35" stroke="url(#silver)" stroke-width="13"/>
+    <path d="M24 58C20 74 28 81 50 81C62 81 74 80 86 77" stroke="url(#silver)" stroke-width="13"/>
+    <path d="M134 16L144 42" stroke="url(#silver)" stroke-width="13"/>
+    <path d="M180 34C160 41 136 52 131 66C127 79 139 84 160 84C171 84 182 83 192 80" stroke="url(#silver)" stroke-width="13"/>
+    <path d="M181 10L188 25M200 6L207 21" stroke="#ff3b4e" stroke-width="9"/>
   </g>
   <text x="264" y="382" text-anchor="middle" fill="#8a9099" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="17">KODO</text>
 </svg>
