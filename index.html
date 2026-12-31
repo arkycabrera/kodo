@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="KODO">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>KODO</title>
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--text:#111114;--muted:#6c6c74;--line:#e4e4e9;--track:#e8e8ed;--accent:#c8102e;--ok:#1f9d55;--warn:#d98200;--bad:#d32f2f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0f;--card:#1b1b1e;--text:#f2f2f4;--muted:#9b9ba3;--line:#2b2b30;--track:#2b2b30;--accent:#ff4d5e;--ok:#34c472;--warn:#f0a020;--bad:#ff5a52}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:calc(env(safe-area-inset-top) + 12px) 22px 10px}
+header.top h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.02em}
+main{padding:4px 16px calc(100px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:0 0 14px}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:24px 6px 8px;font-weight:600}
+.hint{color:var(--muted);font-size:14px;margin:6px 4px 12px}
+.muted{color:var(--muted)}
+.hero h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.hero .sub{color:var(--muted);font-size:15px;margin-top:2px}
+.plate{display:inline-block;margin-top:10px;border:2px solid var(--text);border-radius:6px;padding:2px 10px;font:700 15px/1.3 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.08em}
+.odo-wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.odo-label{font-size:13px;color:var(--muted);font-weight:600}
+.odo{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+.odo small{font-size:16px;font-weight:600;color:var(--muted)}
+.btn{appearance:none;-webkit-appearance:none;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:600;background:var(--accent);color:#fff;width:100%;cursor:pointer;text-align:center}
+.btn.alt{background:var(--track);color:var(--text)}
+.btn.danger{background:none;color:var(--bad);margin-top:8px}
+.btn.small{width:auto;padding:9px 14px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .btn{margin-bottom:14px}
+.list{background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 16px;font:inherit;color:inherit;cursor:pointer}
+.row:last-child{border-bottom:0}
+.row-top{display:flex;align-items:center;gap:10px}
+.row-name{flex:1;font-weight:600}
+.row-right{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.chev{color:var(--muted);font-size:20px;line-height:1}
+.row-sub{color:var(--muted);font-size:14px;margin:2px 0 0 20px}
+.row.plain .row-sub{margin-left:0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+.dot.ok,.bar i.ok{background:var(--ok)}.dot.soon,.bar i.soon{background:var(--warn)}.dot.over,.bar i.over{background:var(--bad)}
+.dot.unknown{background:transparent;border:2px solid var(--muted)}
+.bar{height:6px;border-radius:3px;background:var(--track);margin:9px 0 2px 20px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:var(--track);border-radius:20px;padding:2px 10px;font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:24px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.spec{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.spec:last-child{border-bottom:0}
+.spec span{color:var(--muted);flex:none}
+.spec b{text-align:right;font-weight:600;word-break:break-word}
+.nag{display:flex;gap:12px;align-items:center;border:1px solid var(--warn)}
+.nag p{margin:0;flex:1;font-size:15px}
+details summary{list-style:none;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;max-width:160px;background:none;border:0;color:var(--muted);font:600 11px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer}
+.tabbar button.on{color:var(--accent)}
+.tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet-card{position:relative;background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:16px 16px 0 0;padding:0 16px calc(24px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sheet-head{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0;z-index:1}
+.sheet-head h2{font-size:17px;margin:0;text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link{background:none;border:0;color:var(--accent);font:inherit;padding:4px;cursor:pointer;min-width:60px;text-align:left}
+.link.strong{font-weight:700;text-align:right}
+.info{font-size:15px;line-height:1.6}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 12px;font-weight:600}
+input,select,textarea{display:block;width:100%;min-height:46px;margin-top:6px;font:16px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;-webkit-appearance:none;appearance:none}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.checks{background:var(--card);border-radius:12px;overflow:hidden}
+.checks label{display:flex;gap:12px;align-items:center;color:var(--text);font-weight:400;font-size:16px;padding:11px 12px;margin:0;border-bottom:1px solid var(--line)}
+.checks label:last-child{border-bottom:0}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--accent);-webkit-appearance:checkbox;appearance:auto}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:22px;font-weight:600;font-size:15px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.empty{text-align:center;color:var(--muted);padding:28px 16px}
+.welcome h2{margin:0 0 8px}
+.welcome p{margin:0 0 16px;color:var(--muted)}
+.welcome .btn{margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="top"><h1 id="title">KODO</h1></header>
+<main id="app"></main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-tab="service"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.8 1.8 0 0 0 2.6 2.6l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.5 2.5-2.3-.5-.5-2.3z"/></svg>Service</button>
+  <button data-tab="fuel"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>Fuel</button>
+  <button data-tab="car"><svg viewBox="0 0 24 24"><path d="M5 16h14M3 16v-3l2.2-4.4A2 2 0 0 1 7 7.5h10a2 2 0 0 1 1.8 1.1L21 13v3a1 1 0 0 1-1 1h-1M5 17H4a1 1 0 0 1-1-1M3 13h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>My Car</button>
+</nav>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-act="close"></div>
+  <form class="sheet-card" id="sheet-form" autocomplete="off">
+    <div class="sheet-head">
+      <button type="button" class="link" data-act="close">Cancel</button>
+      <h2 id="sheet-title"></h2>
+      <button type="submit" class="link strong" id="sheet-save">Save</button>
+    </div>
+    <div id="sheet-body"></div>
+    <button type="button" class="btn danger" id="sheet-del" hidden>Delete</button>
+  </form>
+</div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const KEY = 'kodo.v1';
+const $ = (s, r = document) => r.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const todayISO = () => iso(new Date());
+const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return iso(d); };
+const addMonths = (s, n) => {
+  const d = parseD(s), day = d.getDate();
+  d.setDate(1); d.setMonth(d.getMonth() + n);
+  d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
+  return iso(d);
+};
+const daysUntil = s => Math.round((parseD(s) - parseD(todayISO())) / 864e5);
+const num = (n, dp = 0) => Number(n).toLocaleString('en-PH', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+const km = n => num(n) + ' km';
+const fdate = s => s ? parseD(s).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+const peso = n => '₱' + num(n, 2);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const plural = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`;
+const dur = days => { const a = Math.abs(days); return a < 60 ? plural(a, 'day') : plural(Math.round(a / 30.44), 'month'); };
+
+const DEFAULT_TASKS = [
+  { id: 'oil', name: 'Engine oil & filter', km: 10000, months: 12 },
+  { id: 'rotate', name: 'Tire rotation', km: 10000, months: 12 },
+  { id: 'psi', name: 'Tire pressure check', km: 0, months: 1 },
+  { id: 'airf', name: 'Engine air filter', km: 20000, months: 24 },
+  { id: 'cabin', name: 'Cabin (aircon) filter', km: 20000, months: 12 },
+  { id: 'brakefl', name: 'Brake fluid', km: 40000, months: 24 },
+  { id: 'atf', name: 'Transmission fluid (ATF)', km: 40000, months: 36 },
+  { id: 'plugs', name: 'Spark plugs', km: 120000, months: 0 },
+  { id: 'wipers', name: 'Wiper blades', km: 0, months: 12 },
+];
+const CAR_FIELDS = [
+  ['name', 'Nickname'], ['year', 'Year'], ['make', 'Make'], ['model', 'Model'], ['color', 'Color'],
+  ['plate', 'Plate no.'], ['mvFile', 'MV file no.'], ['oil', 'Engine oil'], ['atf', 'Transmission fluid'],
+  ['tireSize', 'Tire size'], ['tirePsi', 'Tire pressure'], ['wipers', 'Wipers'], ['battery', 'Battery'],
+  ['tankRange', 'Km per full tank'],
+];
+
+const blank = () => ({ schema: 1, car: { name: 'My car' }, odo: [], services: [], fuel: [], tasks: structuredClone(DEFAULT_TASKS), reminders: [], settings: { lastBackup: null } });
+function load() { try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch { return null; } }
+let D = load();
+let tab = 'home';
+function save() { localStorage.setItem(KEY, JSON.stringify(D)); render(); }
+
+/* ---------- derived values ---------- */
+function points() {
+  return [...D.odo, ...D.services, ...D.fuel]
+    .filter(p => p.date && p.km !== null && p.km !== undefined && p.km !== '')
+    .map(p => ({ date: p.date, km: +p.km }));
+}
+function current() {
+  const p = points();
+  return p.length ? p.reduce((a, b) => (b.km > a.km || (b.km === a.km && b.date > a.date)) ? b : a) : null;
+}
+function kmPerDay() {
+  const p = points().sort((a, b) => a.date < b.date ? -1 : 1), c = current();
+  if (p.length < 2 || !c) return null;
+  const days = (parseD(c.date) - parseD(p[0].date)) / 864e5, dk = c.km - p[0].km;
+  return days >= 14 && dk > 0 ? dk / days : null;
+}
+function lastDone(t) {
+  let best = null;
+  for (const s of D.services) if ((s.tasks || []).includes(t.id) && (!best || s.date > best.date))
+    best = { date: s.date, km: s.km == null || s.km === '' ? null : +s.km };
+  if (t.baseDate && (!best || t.baseDate > best.date))
+    best = { date: t.baseDate, km: t.baseKm == null || t.baseKm === '' ? null : +t.baseKm };
+  return best;
+}
+function taskInfo(t) {
+  const last = lastDone(t), cur = current(), r = { type: 'task', key: t.id, name: t.name, t, last, level: 'unknown', pct: 0 };
+  if (!last) return r;
+  if (t.km && last.km != null) { r.dueKm = last.km + +t.km; if (cur) r.remKm = r.dueKm - cur.km; }
+  if (t.months && last.date) { r.dueDate = addMonths(last.date, +t.months); r.remDays = daysUntil(r.dueDate); }
+  const fr = [];
+  if (r.remKm != null) fr.push(1 - r.remKm / t.km);
+  if (r.remDays != null) fr.push(1 - r.remDays / (t.months * 30.44));
+  if (!fr.length) return r;
+  r.pct = Math.max(...fr);
+  const rate = kmPerDay();
+  if (r.remKm != null && rate) r.estDate = addDays(todayISO(), Math.max(0, Math.round(r.remKm / rate)));
+  r.when = [r.dueDate, r.estDate].filter(Boolean).sort()[0];
+  const over = (r.remKm != null && r.remKm < 0) || (r.remDays != null && r.remDays < 0);
+  const soon = (r.remKm != null && r.remKm <= Math.min(1000, t.km * .1)) || (r.remDays != null && r.remDays <= Math.min(30, t.months * 30.44 * .25));
+  r.level = over ? 'over' : soon ? 'soon' : 'ok';
+  return r;
+}
+function remInfo(m) {
+  const d = daysUntil(m.due);
+  return { type: 'rem', key: m.id, name: m.name, m, remDays: d, when: m.due, pct: Math.min(1, Math.max(0, 1 - d / 365)), level: d < 0 ? 'over' : d <= 90 ? 'soon' : 'ok' };
+}
+const RANK = { over: 0, soon: 1, ok: 2, unknown: 3 };
+function allItems() {
+  return [...D.tasks.map(taskInfo), ...D.reminders.map(remInfo)]
+    .sort((a, b) => RANK[a.level] - RANK[b.level] || b.pct - a.pct);
+}
+
+/* ---------- rendering ---------- */
+function rowHTML(i) {
+  let sub;
+  if (i.type === 'task') {
+    if (i.level === 'unknown') sub = 'Not logged yet. Tap to set when it was last done.';
+    else {
+      const left = [];
+      if (i.remKm != null) left.push(i.remKm < 0 ? `${km(-i.remKm)} overdue` : `${km(i.remKm)} left`);
+      if (i.remDays != null) left.push(i.remDays < 0 ? `${dur(i.remDays)} overdue` : `${dur(i.remDays)} left`);
+      const due = [i.dueKm != null ? km(i.dueKm) : '', i.dueDate ? fdate(i.dueDate) : ''].filter(Boolean);
+      sub = left.join(' or ') + (due.length ? ` · due ${due.join(' / ')}` : '');
+    }
+  } else {
+    sub = (i.remDays < 0 ? `${dur(i.remDays)} overdue` : i.remDays === 0 ? 'Today' : `In ${dur(i.remDays)}`) + ` · ${fdate(i.m.due)}`;
+  }
+  const bar = i.level === 'unknown' ? '' : `<div class="bar"><i class="${i.level}" style="width:${Math.max(3, Math.min(100, i.pct * 100)).toFixed(0)}%"></i></div>`;
+  return `<button class="row" data-act="${i.type === 'task' ? 'task' : 'rem'}" data-id="${esc(i.key)}">
+    <div class="row-top"><span class="dot ${i.level}"></span><span class="row-name">${esc(i.name)}</span><span class="chev">›</span></div>
+    <div class="row-sub">${esc(sub)}</div>${bar}</button>`;
+}
+
+function renderWelcome() {
+  $('#title').textContent = 'KODO';
+  $('#tabbar').hidden = true;
+  $('#app').innerHTML = `<div class="card welcome">
+    <h2>Welcome</h2>
+    <p>Track maintenance, fuel and paperwork for your car. Everything is saved only on this phone.</p>
+    <button class="btn" data-act="import-file">Import backup file</button>
+    <button class="btn alt" data-act="import-paste">Paste backup text</button>
+    <button class="btn alt" data-act="start-empty">Start empty</button>
+  </div>
+  <p class="hint">On iPhone, add this page to your Home Screen first (Share → Add to Home Screen), then import from the Home Screen app. Safari and the Home Screen app keep separate data.</p>`;
+}
+
+function renderHome() {
+  const c = D.car, cur = current();
+  const sub = [[c.year, c.make, c.model].filter(Boolean).join(' '), c.color].filter(Boolean).join(' · ');
+  const items = allItems(), known = items.filter(i => i.level !== 'unknown'), unknown = items.filter(i => i.level === 'unknown');
+  const lb = D.settings?.lastBackup, needBackup = (D.services.length + D.fuel.length + D.odo.length) > 0 && (!lb || daysUntil(lb) < -30);
+  const odoAge = cur ? -daysUntil(cur.date) : null;
+  return `
+  <div class="card hero">
+    <h2>${esc(c.name || 'My car')}</h2>
+    ${sub ? `<div class="sub">${esc(sub)}</div>` : ''}
+    ${c.plate ? `<div class="plate">${esc(c.plate)}</div>` : ''}
+    <div class="odo-wrap">
+      <div><div class="odo-label">ODOMETER</div>
+        <div class="odo">${cur ? num(cur.km) : '—'} <small>km</small></div>
+        <div class="muted" style="font-size:13px">${cur ? (odoAge === 0 ? 'Updated today' : `As of ${fdate(cur.date)}`) : 'No reading yet'}</div></div>
+      <button class="btn small" data-act="odo">Update</button>
+    </div>
+  </div>
+  ${cur && odoAge > 14 ? `<p class="hint">Your last reading is ${dur(odoAge)} old. Update it so the km countdowns stay accurate.</p>` : ''}
+  ${needBackup ? `<div class="card nag"><p>${lb ? `Last backup ${fdate(lb)}.` : 'Not backed up yet.'} Save a copy to Files or iCloud Drive.</p><button class="btn small" data-act="export">Back up</button></div>` : ''}
+  <div class="two"><button class="btn alt" data-act="service-new">+ Service</button><button class="btn alt" data-act="fuel-new">+ Fuel</button></div>
+  <div class="sec">Coming up</div>
+  <div class="list">${known.map(rowHTML).join('') || '<div class="empty">Nothing scheduled yet.</div>'}</div>
+  ${unknown.length ? `<details><summary class="sec">Not logged yet (${unknown.length}) ›</summary><div class="list">${unknown.map(rowHTML).join('')}</div></details>` : ''}
+  <button class="btn alt" data-act="ics" style="margin-top:8px">Add reminders to Calendar</button>
+  <p class="hint">Calendar alerts go off 7 days before and on the due day. Export again after you log a service so the dates stay correct.</p>`;
+}
+
+function renderService() {
+  const list = [...D.services].sort((a, b) => b.date.localeCompare(a.date) || (b.km || 0) - (a.km || 0));
+  const yr = String(new Date().getFullYear());
+  const tot = list.reduce((s, x) => s + (+x.cost || 0), 0), totY = list.filter(x => x.date.startsWith(yr)).reduce((s, x) => s + (+x.cost || 0), 0);
+  const name = id => D.tasks.find(t => t.id === id)?.name || id;
+  return `
+  <button class="btn" data-act="service-new">+ Log service</button>
+  ${list.length ? `<div class="stats" style="margin-top:14px"><div class="stat"><span>Spent in ${yr}</span><b>${peso(totY)}</b></div><div class="stat"><span>All time</span><b>${peso(tot)}</b></div></div>` : ''}
+  <div class="sec">History</div>
+  <div class="list">${list.map(s => `<button class="row plain" data-act="service" data-id="${s.id}">
+    <div class="row-top"><span class="row-name">${fdate(s.date)}</span><span class="row-right">${s.km != null ? km(s.km) : ''}</span></div>
+    <div class="row-sub">${esc([s.shop, s.cost != null ? peso(s.cost) : ''].filter(Boolean).join(' · ') || ' ')}</div>
+    <div class="chips">${(s.tasks || []).map(t => `<span class="chip">${esc(name(t))}</span>`).join('')}${s.other ? `<span class="chip">${esc(s.other)}</span>` : ''}</div>
+    ${s.notes ? `<div class="row-sub" style="margin-top:6px">${esc(s.notes)}</div>` : ''}
+  </button>`).join('') || '<div class="empty">No services logged yet.</div>'}</div>`;
+}
+
+function fuelStats() {
+  const f = [...D.fuel].sort((a, b) => a.km - b.km || a.date.localeCompare(b.date));
+  const per = {}; let lastFull = null, acc = 0, sumKm = 0, sumL = 0, last = null;
+  for (const e of f) {
+    if (lastFull) acc += +e.liters;
+    if (e.full) {
+      if (lastFull) { const dk = e.km - lastFull.km; if (dk > 0 && acc > 0) { per[e.id] = dk / acc; sumKm += dk; sumL += acc; last = per[e.id]; } }
+      lastFull = e; acc = 0;
+    }
+  }
+  const ym = todayISO().slice(0, 7);
+  return { per, avg: sumL ? sumKm / sumL : null, last, month: D.fuel.filter(e => e.date.startsWith(ym)).reduce((s, e) => s + (+e.total || 0), 0) };
+}
+function renderFuel() {
+  const st = fuelStats(), list = [...D.fuel].sort((a, b) => b.date.localeCompare(a.date) || b.km - a.km);
+  return `
+  <button class="btn" data-act="fuel-new">+ Log fill-up</button>
+  <div class="stats" style="margin-top:14px">
+    <div class="stat"><span>Average</span><b>${st.avg ? num(st.avg, 1) + ' km/L' : '—'}</b></div>
+    <div class="stat"><span>Last full tank</span><b>${st.last ? num(st.last, 1) + ' km/L' : '—'}</b></div>
+    <div class="stat"><span>Spent this month</span><b>${peso(st.month)}</b></div>
+    <div class="stat"><span>Range per tank</span><b>${D.car.tankRange ? km(D.car.tankRange) : '—'}</b></div>
+  </div>
+  ${st.avg ? '' : '<p class="hint">Fill up to full twice and log both with the odometer reading to see your km/L.</p>'}
+  <div class="sec">Fill-ups</div>
+  <div class="list">${list.map(e => `<button class="row plain" data-act="fuel" data-id="${e.id}">
+    <div class="row-top"><span class="row-name">${fdate(e.date)}</span><span class="row-right">${num(e.liters, 2)} L${e.total ? ' · ' + peso(e.total) : ''}</span></div>
+    <div class="row-sub">${esc([km(e.km), e.full ? 'Full tank' : 'Partial', st.per[e.id] ? num(st.per[e.id], 1) + ' km/L' : '', e.station].filter(Boolean).join(' · '))}</div>
+  </button>`).join('') || '<div class="empty">No fill-ups logged yet.</div>'}</div>`;
+}
+
+function renderCar() {
+  const c = D.car;
+  const rows = CAR_FIELDS.filter(([k]) => c[k] !== undefined && c[k] !== '');
+  const lb = D.settings?.lastBackup;
+  return `
+  <div class="list">${rows.map(([k, l]) => `<button class="spec" data-act="copy" data-v="${esc(c[k])}"><span>${l}</span><b>${esc(k === 'tankRange' ? km(c[k]) : c[k])}</b></button>`).join('') || '<div class="empty">No details yet.</div>'}</div>
+  <p class="hint">Tap a detail to copy it.</p>
+  <button class="btn alt" data-act="car-edit">Edit car details</button>
+
+  <div class="sec">Reminders</div>
+  <div class="list">${D.reminders.map(remInfo).sort((a, b) => a.when.localeCompare(b.when)).map(rowHTML).join('') || '<div class="empty">No reminders.</div>'}</div>
+  <button class="btn alt" data-act="rem-new">+ Add reminder</button>
+
+  <div class="sec">Maintenance schedule</div>
+  <div class="list">${D.tasks.map(t => `<button class="row plain" data-act="task" data-id="${t.id}"><div class="row-top"><span class="row-name">${esc(t.name)}</span><span class="row-right">${esc([t.km ? km(t.km) : '', t.months ? plural(+t.months, 'month') : ''].filter(Boolean).join(' / '))}</span><span class="chev">›</span></div></button>`).join('')}</div>
+  <p class="hint">Each item is due at whichever comes first. These are general intervals, so adjust them to match your owner's manual or your shop.</p>
+  <button class="btn alt" data-act="task-new">+ Add item</button>
+
+  <div class="sec">Backup</div>
+  <div class="card">
+    <p style="margin:0 0 12px">${lb ? `Last backup: <b>${fdate(lb)}</b>` : 'Not backed up yet.'}<br><span class="muted" style="font-size:14px">Your data lives only on this phone. Save a backup to Files or iCloud Drive now and then.</span></p>
+    <button class="btn" data-act="export" style="margin-bottom:10px">Back up now</button>
+    <div class="two"><button class="btn alt" data-act="import-file">Import file</button><button class="btn alt" data-act="import-paste">Paste text</button></div>
+  </div>`;
+}
+
+const TITLES = { home: 'KODO', service: 'Service', fuel: 'Fuel', car: 'My Car' };
+function render() {
+  if (!D) return renderWelcome();
+  $('#tabbar').hidden = false;
+  $('#title').textContent = TITLES[tab];
+  document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  $('#app').innerHTML = { home: renderHome, service: renderService, fuel: renderFuel, car: renderCar }[tab]();
+}
+function go(t) { tab = t; render(); window.scrollTo(0, 0); }
+
+/* ---------- sheets ---------- */
+let sheetSave = null, sheetDelete = null;
+function sheet(title, body, { onSave = null, onDelete = null, saveLabel = 'Save' } = {}) {
+  $('#sheet-title').textContent = title;
+  $('#sheet-body').innerHTML = body;
+  $('#sheet-save').textContent = saveLabel;
+  $('#sheet-save').style.visibility = onSave ? 'visible' : 'hidden';
+  $('#sheet-del').hidden = !onDelete;
+  sheetSave = onSave; sheetDelete = onDelete;
+  $('#sheet').hidden = false;
+  $('.sheet-card').scrollTop = 0;
+}
+function closeSheet() { $('#sheet').hidden = true; sheetSave = sheetDelete = null; }
+$('#sheet-form').addEventListener('submit', e => {
+  e.preventDefault();
+  if (sheetSave && sheetSave(new FormData(e.target)) !== false) closeSheet();
+});
+$('#sheet-del').addEventListener('click', () => { if (sheetDelete && sheetDelete() !== false) closeSheet(); });
+const numOrNull = v => v === '' || v == null ? null : +v;
+
+function odoSheet() {
+  const c = current();
+  sheet('Update odometer', `
+    <label>Odometer (km)<input name="km" type="number" inputmode="numeric" min="0" required placeholder="${c ? c.km : ''}"></label>
+    <label>Date<input name="date" type="date" required value="${todayISO()}"></label>
+    ${c ? `<p class="hint">Last reading: ${km(c.km)} on ${fdate(c.date)}</p>` : ''}`, {
+    onSave: f => {
+      const k = +f.get('km');
+      if (c && k < c.km && !confirm(`That's lower than your last reading (${km(c.km)}). Save anyway?`)) return false;
+      D.odo.push({ id: uid(), date: f.get('date'), km: k }); save(); toast('Odometer updated');
+    }
+  });
+  setTimeout(() => $('#sheet-body input').focus(), 250);
+}
+
+function serviceSheet(id, pre) {
+  const s = D.services.find(x => x.id === id), c = current();
+  const v = s || { id: uid(), date: todayISO(), km: c ? c.km : '', shop: '', tasks: pre ? [pre] : [], other: '', cost: null, notes: '' };
+  const shops = [...new Set(D.services.map(x => x.shop).filter(Boolean))];
+  sheet(s ? 'Edit service' : 'Log service', `
+    <div class="two"><label>Date<input name="date" type="date" required value="${v.date}"></label>
+    <label>Odometer (km)<input name="km" type="number" inputmode="numeric" min="0" value="${v.km ?? ''}"></label></div>
+    <label>Shop<input name="shop" list="shops" value="${esc(v.shop)}" placeholder="e.g. Shell C5"></label>
+    <datalist id="shops">${shops.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+    <label>What was done</label>
+    <div class="checks">${D.tasks.map(t => `<label><input type="checkbox" name="tasks" value="${t.id}" ${(v.tasks || []).includes(t.id) ? 'checked' : ''}>${esc(t.name)}</label>`).join('')}</div>
+    <label style="margin-top:12px">Other work<input name="other" value="${esc(v.other)}" placeholder="e.g. PMS, brake cleaning"></label>
+    <label>Total cost (₱)<input name="cost" type="number" inputmode="decimal" step="0.01" min="0" value="${v.cost ?? ''}"></label>
+    <label>Notes<textarea name="notes" rows="3">${esc(v.notes)}</textarea></label>`, {
+    onSave: f => {
+      const o = { id: v.id, date: f.get('date'), km: numOrNull(f.get('km')), shop: f.get('shop').trim(), tasks: f.getAll('tasks'), other: f.get('other').trim(), cost: numOrNull(f.get('cost')), notes: f.get('notes').trim() };
+      if (!o.tasks.length && !o.other && !o.notes) { alert('Tick what was done, or describe it under Other work.'); return false; }
+      if (s) Object.assign(s, o); else D.services.push(o);
+      save(); toast('Service saved');
+    },
+    onDelete: s ? () => { if (!confirm('Delete this service entry?')) return false; D.services = D.services.filter(x => x.id !== id); save(); } : null
+  });
+}
+
+function fuelSheet(id) {
+  const e = D.fuel.find(x => x.id === id), c = current();
+  const v = e || { id: uid(), date: todayISO(), km: '', liters: '', total: '', full: true, station: '' };
+  sheet(e ? 'Edit fill-up' : 'Log fill-up', `
+    <div class="two"><label>Date<input name="date" type="date" required value="${v.date}"></label>
+    <label>Odometer (km)<input name="km" type="number" inputmode="numeric" min="0" required value="${v.km}" placeholder="${c ? c.km : ''}"></label></div>
+    <div class="two"><label>Liters<input name="liters" type="number" inputmode="decimal" step="0.01" min="0" required value="${v.liters}"></label>
+    <label>Total (₱)<input name="total" type="number" inputmode="decimal" step="0.01" min="0" value="${v.total ?? ''}"></label></div>
+    <div class="checks" style="margin-bottom:12px"><label><input type="checkbox" name="full" ${v.full ? 'checked' : ''}>Filled to full</label></div>
+    <label>Station<input name="station" value="${esc(v.station)}" placeholder="optional"></label>`, {
+    onSave: f => {
+      const o = { id: v.id, date: f.get('date'), km: +f.get('km'), liters: +f.get('liters'), total: numOrNull(f.get('total')), full: f.get('full') === 'on', station: f.get('station').trim() };
+      if (e) Object.assign(e, o); else D.fuel.push(o);
+      save(); toast('Fill-up saved');
+    },
+    onDelete: e ? () => { if (!confirm('Delete this fill-up?')) return false; D.fuel = D.fuel.filter(x => x.id !== id); save(); } : null
+  });
+}
+
+function taskSheet(id) {
+  const t = D.tasks.find(x => x.id === id), v = t || { id: uid(), name: '', km: 0, months: 0 }, i = t ? taskInfo(t) : null;
+  const due = i ? [i.dueKm != null ? km(i.dueKm) : '', i.dueDate ? fdate(i.dueDate) : ''].filter(Boolean).join(' or ') : '';
+  sheet(t ? t.name : 'New maintenance item', `
+    ${i && i.last ? `<div class="card info">Last done: <b>${i.last.km != null ? km(i.last.km) + ' · ' : ''}${fdate(i.last.date)}</b><br>Next due: <b>${due || '—'}</b>${i.estDate ? `<br><span class="muted">At your usual driving, around ${fdate(i.estDate)}</span>` : ''}</div>` : ''}
+    ${t ? `<div class="two"><button type="button" class="btn" data-act="task-log" data-id="${t.id}">Log service</button><button type="button" class="btn alt" data-act="task-quick" data-id="${t.id}">Done today</button></div>` : ''}
+    <label>Name<input name="name" required value="${esc(v.name)}"></label>
+    <div class="two"><label>Every (km)<input name="km" type="number" inputmode="numeric" min="0" value="${v.km || ''}" placeholder="—"></label>
+    <label>Every (months)<input name="months" type="number" inputmode="numeric" min="0" value="${v.months || ''}" placeholder="—"></label></div>
+    <label>Last done, if not in your service log</label>
+    <div class="two"><label>Odometer (km)<input name="baseKm" type="number" inputmode="numeric" min="0" value="${v.baseKm ?? ''}"></label>
+    <label>Date<input name="baseDate" type="date" value="${v.baseDate || ''}"></label></div>`, {
+    onSave: f => {
+      const o = { name: f.get('name').trim(), km: +f.get('km') || 0, months: +f.get('months') || 0, baseKm: numOrNull(f.get('baseKm')), baseDate: f.get('baseDate') || null };
+      if (!o.km && !o.months) { alert('Set an interval in km, months, or both.'); return false; }
+      if (o.baseKm != null && !o.baseDate) { alert('Add the date it was last done, too.'); return false; }
+      if (t) Object.assign(t, o); else D.tasks.push({ id: v.id, ...o });
+      save();
+    },
+    onDelete: t ? () => { if (!confirm(`Remove "${t.name}" from your schedule?`)) return false; D.tasks = D.tasks.filter(x => x.id !== id); save(); } : null
+  });
+}
+
+const REPEATS = [[0, 'Does not repeat'], [6, 'Every 6 months'], [12, 'Every year'], [24, 'Every 2 years'], [36, 'Every 3 years']];
+function remSheet(id) {
+  const m = D.reminders.find(x => x.id === id), v = m || { id: uid(), name: '', due: todayISO(), repeat: 0, note: '' };
+  sheet(m ? m.name : 'New reminder', `
+    ${m && +m.repeat ? `<button type="button" class="btn" data-act="rem-done" data-id="${m.id}" style="margin-bottom:14px">Done. Move to ${fdate(addMonths(m.due, +m.repeat))}</button>` : ''}
+    <label>Name<input name="name" required value="${esc(v.name)}"></label>
+    <label>Date<input name="due" type="date" required value="${v.due}"></label>
+    <label>Repeats<select name="repeat">${REPEATS.map(([n, l]) => `<option value="${n}" ${+v.repeat === n ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label>Note<textarea name="note" rows="3">${esc(v.note)}</textarea></label>`, {
+    onSave: f => {
+      const o = { name: f.get('name').trim(), due: f.get('due'), repeat: +f.get('repeat'), note: f.get('note').trim() };
+      if (m) Object.assign(m, o); else D.reminders.push({ id: v.id, ...o });
+      save();
+    },
+    onDelete: m ? () => { if (!confirm(`Delete "${m.name}"?`)) return false; D.reminders = D.reminders.filter(x => x.id !== id); save(); } : null
+  });
+}
+
+function carSheet() {
+  sheet('Car details', CAR_FIELDS.map(([k, l]) =>
+    `<label>${l}<input name="${k}" ${k === 'tankRange' || k === 'year' ? 'type="number" inputmode="numeric"' : ''} value="${esc(D.car[k] ?? '')}"></label>`).join(''), {
+    onSave: f => { for (const [k] of CAR_FIELDS) { const x = f.get(k).trim(); if (x === '') delete D.car[k]; else D.car[k] = (k === 'tankRange' || k === 'year') ? +x : x; } save(); }
+  });
+}
+
+function pasteSheet() {
+  sheet('Paste backup', `<label>Backup text<textarea name="txt" rows="10" placeholder='{"schema":1, ...}'></textarea></label>
+    <p class="hint">Paste the full contents of a KODO backup file.</p>`, {
+    saveLabel: 'Import', onSave: f => importText(f.get('txt'))
+  });
+}
+
+/* ---------- backup ---------- */
+function importText(txt) {
+  let d;
+  try { d = JSON.parse(txt); } catch { alert("That doesn't look like a KODO backup."); return false; }
+  if (!d || typeof d !== 'object' || !d.car || !Array.isArray(d.tasks)) { alert("That doesn't look like a KODO backup."); return false; }
+  if (D && (D.services.length || D.fuel.length || D.odo.length) && !confirm('Replace all data on this phone with this backup?')) return false;
+  for (const k of ['odo', 'services', 'fuel', 'reminders']) if (!Array.isArray(d[k])) d[k] = [];
+  d.settings = d.settings || {};
+  D = d; tab = 'home'; save(); toast('Backup imported');
+}
+async function exportBackup() {
+  const name = `kodo-backup-${todayISO()}.json`;
+  D.settings = D.settings || {};
+  const blob = new Blob([JSON.stringify({ ...D, settings: { ...D.settings, lastBackup: todayISO() } }, null, 2)], { type: 'application/json' });
+  const file = new File([blob], name, { type: 'application/json' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file] });
+      D.settings.lastBackup = todayISO(); save(); toast('Backup saved'); return;
+    }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  D.settings.lastBackup = todayISO(); save(); toast('Backup downloaded');
+}
+
+/* ---------- calendar ---------- */
+function icsExport() {
+  const esc2 = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const ymd = s => s.replace(/-/g, '');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const car = D.car.name || 'Car', today = todayISO();
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KODO//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  let n = 0;
+  for (const i of allItems()) {
+    if (!i.when) continue;
+    let title, desc;
+    if (i.type === 'task') {
+      title = `${car}: ${i.t.name} due`;
+      desc = [i.dueKm != null ? `Due at ${km(i.dueKm)}` : '', i.dueDate ? `Due by ${fdate(i.dueDate)}` : '',
+        i.estDate && i.when === i.estDate && i.estDate !== i.dueDate ? 'Date estimated from your recent driving.' : ''].filter(Boolean).join('\n');
+    } else { title = `${car}: ${i.m.name}`; desc = i.m.note || ''; }
+    const date = i.when < today ? today : i.when;
+    const alarm = trig => ['BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc2(title)}`, `TRIGGER:${trig}`, 'END:VALARM'];
+    lines.push('BEGIN:VEVENT', `UID:kodo-${i.type}-${i.key}-${ymd(date)}@kodo`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${ymd(date)}`, `DTEND;VALUE=DATE:${ymd(addDays(date, 1))}`,
+      `SUMMARY:${esc2(title)}`, `DESCRIPTION:${esc2(desc)}`, 'TRANSP:TRANSPARENT',
+      ...alarm('-P7D'), ...alarm('PT9H'), 'END:VEVENT');
+    n++;
+  }
+  lines.push('END:VCALENDAR');
+  if (!n) { alert('Nothing has a due date yet. Log a service or add a reminder first.'); return; }
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
+  const url = URL.createObjectURL(blob);
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) { window.location.href = url; return; }
+  const a = document.createElement('a'); a.href = url; a.download = 'kodo-reminders.ics';
+  document.body.append(a); a.click(); a.remove();
+}
+
+/* ---------- events ---------- */
+let toastTimer;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1800); }
+
+document.addEventListener('click', e => {
+  const tb = e.target.closest('[data-tab]');
+  if (tb) return go(tb.dataset.tab);
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const id = el.dataset.id;
+  switch (el.dataset.act) {
+    case 'close': return closeSheet();
+    case 'odo': return odoSheet();
+    case 'service-new': return serviceSheet();
+    case 'service': return serviceSheet(id);
+    case 'fuel-new': return fuelSheet();
+    case 'fuel': return fuelSheet(id);
+    case 'task': return taskSheet(id);
+    case 'task-new': return taskSheet();
+    case 'task-log': closeSheet(); return serviceSheet(null, id);
+    case 'task-quick': {
+      const t = D.tasks.find(x => x.id === id), c = current();
+      t.baseDate = todayISO(); t.baseKm = c ? c.km : null;
+      closeSheet(); save(); return toast(`${t.name}: marked done`);
+    }
+    case 'rem': return remSheet(id);
+    case 'rem-new': return remSheet();
+    case 'rem-done': {
+      const m = D.reminders.find(x => x.id === id);
+      m.due = addMonths(m.due, +m.repeat); closeSheet(); save(); return toast(`Next: ${fdate(m.due)}`);
+    }
+    case 'car-edit': return carSheet();
+    case 'copy': navigator.clipboard?.writeText(el.dataset.v).then(() => toast('Copied'), () => {}); return;
+    case 'export': return exportBackup();
+    case 'import-file': return $('#file').click();
+    case 'import-paste': return pasteSheet();
+    case 'start-empty': D = blank(); return save();
+    case 'ics': return icsExport();
+  }
+});
+$('#file').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (f) importText(await f.text());
+});
+
+render();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
+</script>
+</body>
+</html>
