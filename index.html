@@ -212,6 +212,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:0;padd
 <script>
 'use strict';
 const KEY = 'kodo.v1';
+const APP_VERSION = 6; // keep in step with VERSION in sw.js
 const $ = (s, r = document) => r.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2, 10);
 const pad = n => String(n).padStart(2, '0');
@@ -483,6 +484,12 @@ function renderCar() {
     <p style="margin:0 0 12px">${lb ? `Last backup: <b>${fdate(lb)}</b>` : 'Not backed up yet.'}<br><span class="muted" style="font-size:14px">Your data lives only on this phone. Save a backup to Files or iCloud Drive now and then.</span></p>
     <button class="btn" data-act="export" style="margin-bottom:10px">Back up now</button>
     <div class="two"><button class="btn alt" data-act="import-file">Import file</button><button class="btn alt" data-act="import-paste">Paste text</button></div>
+  </div>
+
+  <div class="sec">App</div>
+  <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <div><b>KODO version ${APP_VERSION}</b><div class="xs">Updates load automatically when you open the app.</div></div>
+    <button class="btn small alt" data-act="update">Check</button>
   </div>`;
 }
 
@@ -748,6 +755,7 @@ document.addEventListener('click', e => {
     case 'import-paste': return pasteSheet();
     case 'rev': { if (reduced) return; el.classList.remove('go', 'rev'); void el.offsetWidth; el.classList.add('rev'); return; }
     case 'ics': return icsExport();
+    case 'update': return checkUpdate();
   }
 });
 $('#file').addEventListener('change', async e => {
@@ -756,7 +764,34 @@ $('#file').addEventListener('change', async e => {
 });
 
 render();
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------- updates ---------- */
+// When a new version's worker takes over, reload so it shows right away
+// (unless a form is open; then it shows next time).
+let swReg = null;
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return;
+    if ($('#sheet').hidden) { reloading = true; location.reload(); } else toast('Update ready. Reopen KODO to see it.');
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    swReg = reg;
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch(() => {});
+}
+async function checkUpdate() {
+  toast('Checking…');
+  try {
+    const res = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' });
+    const latest = +((await res.text()).match(/const VERSION = (\d+)/) || [])[1];
+    if (!latest || latest <= APP_VERSION) return toast(`You're on the latest version (${APP_VERSION})`);
+    toast(`Updating to version ${latest}…`);
+    if (swReg) await swReg.update().catch(() => {});
+    setTimeout(() => location.reload(), 1200);
+  } catch { toast("Can't check right now. Are you online?"); }
+}
 if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
 </script>
 </body>
