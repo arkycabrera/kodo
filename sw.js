@@ -1,5 +1,5 @@
 // Offline support: serve the app from cache, refresh the cache in the background.
-const CACHE = 'kodo-v4';
+const CACHE = 'kodo-v5';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/logo.svg', './img/car.webp'];
 
 self.addEventListener('install', e => {
