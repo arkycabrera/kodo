@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="KODO">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="img/car-side.webp" as="image">
-<link rel="apple-touch-icon" href="icons/kodo-180.png">
+<link rel="apple-touch-icon" href="icons/kodo2-180.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch-1290x2796.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch-1179x2556.png">
 <link rel="icon" type="image/svg+xml" href="icons/logo.svg">
@@ -35,8 +35,8 @@ header.top{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top)
 header.top h1{margin:0;font-size:32px;font-weight:800;letter-spacing:-.03em}
 .brand{display:flex;align-items:center;justify-content:space-between}
 .brand .lock{display:flex;align-items:center;gap:12px}
-.mark{height:30px;width:auto;display:block}
-.mark .ink{stroke:var(--text)}.mark .dk{stroke:var(--accent)}
+.mark{height:32px;width:auto;display:block}
+.mark .ink{fill:var(--text)}.mark .dk{fill:var(--accent)}
 .brand .word{font-size:12px;font-weight:800;letter-spacing:.42em;color:var(--muted)}
 .brand .date{font-size:13px;font-weight:600;color:var(--muted)}
 
@@ -392,7 +392,7 @@ a.btn{display:inline-block;text-decoration:none}
 .report{position:fixed;inset:0;z-index:50;background:#d9dbe0;overflow:auto;-webkit-overflow-scrolling:touch;animation:fade .2s}
 .rep-bar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:rgba(18,20,24,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .rep-doc{background:#fff;color:#16181c;max-width:760px;margin:16px auto 40px;padding:28px 24px;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.rep-doc .mark{height:24px}.rep-doc .mark .ink{stroke:#16181c}
+.rep-doc .mark{height:30px}.rep-doc .mark .ink{fill:#16181c}
 .rep-doc h1{font-size:22px;margin:14px 0 2px;letter-spacing:-.02em}
 .rep-doc h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#555b66;margin:24px 0 8px;border-bottom:1px solid #e2e4e8;padding-bottom:6px}
 .rep-doc .meta{color:#555b66;font-size:13px}
@@ -462,13 +462,14 @@ header.top.compact .mini-car{opacity:1;transform:none;pointer-events:auto;cursor
 /* launch splash */
 #splash{position:fixed;inset:0;z-index:100;background:#0a0b0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .4s ease,transform .55s var(--out)}
 #splash.out{opacity:0;transform:scale(1.08);pointer-events:none}
-.sp-logo{width:150px;overflow:visible}
-.sp-ink{stroke:#f4f5f7;stroke-width:13;stroke-dasharray:1 2;stroke-dashoffset:1;animation:spDraw .3s ease-out forwards}
-.sp-ink.k1{animation-delay:.05s}.sp-ink.k2{animation-delay:.24s}.sp-ink.k3{animation-delay:.45s}.sp-ink.k4{animation-delay:.58s;animation-duration:.36s}
-.sp-dk{stroke:var(--accent);stroke-width:9;opacity:0;transform:translateY(-16px);animation:spDrop .32s cubic-bezier(.34,1.56,.64,1) forwards .92s}
-.sp-dk.d2{animation-delay:1s}
+.sp-logo{width:156px;overflow:visible}
+.sp-logo .ink{fill:#f4f5f7}
+.sp-logo .wipe{transform-box:fill-box;transform:translateX(-101%);animation:spWipe .42s cubic-bezier(.55,0,.25,1) .08s forwards}
+.sp-logo .wipe.w2{animation-delay:.48s;animation-duration:.46s}
+.sp-logo .dk{fill:var(--accent);opacity:0;transform-box:fill-box;transform:translateY(-140px);animation:spDrop .34s cubic-bezier(.34,1.56,.64,1) .95s forwards}
+.sp-logo .dk.d2{animation-delay:1.03s}
+@keyframes spWipe{to{transform:none}}
 .sp-word{font-size:12px;font-weight:800;letter-spacing:.5em;padding-left:.5em;color:#8a9099;opacity:0;animation:spUp .4s 1s forwards}
-@keyframes spDraw{to{stroke-dashoffset:0}}
 @keyframes spDrop{to{opacity:1;transform:none}}
 @keyframes spUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
@@ -539,10 +540,7 @@ header.top.compact .mini-car{opacity:1;transform:none;pointer-events:auto;cursor
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><svg class="sp-logo" viewBox="6 0 206 96"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path class="sp-ink k1" pathLength="1" d="M28 27C44 27 58 25 70 21C69 27 66 31 60 35"/><path class="sp-ink k2" pathLength="1" d="M24 58C20 74 28 81 50 81C62 81 74 80 86 77"/>
-  <path class="sp-ink k3" pathLength="1" d="M134 16L144 42"/><path class="sp-ink k4" pathLength="1" d="M180 34C160 41 136 52 131 66C127 79 139 84 160 84C171 84 182 83 192 80"/>
-  <path class="sp-dk" d="M181 10L188 25"/><path class="sp-dk d2" d="M200 6L207 21"/></g></svg><div class="sp-word">KODO</div></div>
+<div id="splash" aria-hidden="true"><svg class="sp-logo" viewBox="0 0 1298 816"><defs><linearGradient id="spg"><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="spm1" maskUnits="userSpaceOnUse" x="0" y="0" width="1298" height="816"><rect class="wipe" x="-10" y="0" width="664" height="816" fill="url(#spg)"/></mask><mask id="spm2" maskUnits="userSpaceOnUse" x="0" y="0" width="1298" height="816"><rect class="wipe w2" x="492" y="0" width="799" height="816" fill="url(#spg)"/></mask></defs><path class="ink" mask="url(#spm1)" d="M452 772.2Q444 785.2 426.5 789.7Q409 794.2 394 795.2Q325 798.2 259.0 782.7Q193 767.2 139.5 737.7Q86 708.2 52 669.2Q48 646.2 41.5 632.7Q35 619.2 29 601.2Q32 573.2 44.0 542.7Q56 512.2 71.0 486.2Q86 460.2 96.5 443.7Q107 427.2 107 427.2Q103 445.2 100.5 463.2Q98 481.2 98 500.2Q97 552.2 114.0 597.7Q131 643.2 174 662.2Q207 676.2 244.0 680.2Q281 684.2 318.5 687.7Q356 691.2 387 707.2Q413 720.2 429.5 731.2Q446 742.2 452 772.2ZM445 272.2Q416 288.2 383.0 291.7Q350 295.2 317.5 297.2Q285 299.2 255 311.2Q251 309.2 257 304.2Q262 298.2 262 295.2Q247 299.2 228.0 308.2Q209 317.2 195.0 325.2Q181 333.2 181 333.2Q200 304.2 226.0 283.2Q252 262.2 274 236.2Q219 238.2 169.0 234.2Q119 230.2 80.5 212.2Q42 194.2 20 156.2Q29 146.2 41.5 144.7Q54 143.2 68 143.2Q73 143.2 77.5 143.2Q82 143.2 87 143.2Q133 140.2 184.0 142.2Q235 144.2 283.5 152.2Q332 160.2 371.0 176.2Q410 192.2 432 217.2Q453 240.2 445 272.2Z"/><path class="ink" mask="url(#spm2)" d="M1041 202.2Q1054 217.2 1053.5 234.2Q1053 251.2 1033 266.2Q1017 278.2 981.5 288.2Q946 298.2 911 312.2Q883 323.2 854.0 340.2Q825 357.2 804 370.2Q791 377.2 776.0 388.2Q761 399.2 756 410.2Q752 419.2 753.5 428.2Q755 437.2 757 445.2Q760 457.2 761.0 468.7Q762 480.2 753 494.2Q735 501.2 718.5 494.7Q702 488.2 694 477.2Q676 493.2 656.5 519.2Q637 545.2 627.0 575.2Q617 605.2 628 634.2Q637 658.2 666.5 674.2Q696 690.2 735.5 697.7Q775 705.2 814 705.2Q842 704.2 866.0 699.7Q890 695.2 907 686.2Q931 695.2 953.0 694.2Q975 693.2 1005 702.2Q1007 710.2 1012.5 715.2Q1018 720.2 1025 724.2Q1023 730.2 1023.5 734.7Q1024 739.2 1025 743.2Q1026 748.2 1025.5 752.7Q1025 757.2 1017 763.2Q981 773.2 942.0 779.2Q903 785.2 863 785.2Q806 785.2 752.0 773.7Q698 762.2 653.5 737.7Q609 713.2 581 674.2Q559 643.2 559.5 611.7Q560 580.2 570 539.2Q574 525.2 577.5 509.7Q581 494.2 585 487.2Q588 482.2 596.5 476.7Q605 471.2 610 463.2Q613 458.2 622.5 441.7Q632 425.2 640.5 408.2Q649 391.2 649 385.2Q650 366.2 636.5 339.2Q623 312.2 609 287.2Q605 279.2 600.5 271.7Q596 264.2 593 257.2Q574 217.2 555.5 189.7Q537 162.2 522 134.2Q605 146.2 649.0 198.2Q693 250.2 718 324.2Q758 295.2 808.0 260.7Q858 226.2 908 199.2Q901 191.2 888.0 189.2Q875 187.2 865 181.2Q871 165.2 886.0 158.2Q901 151.2 920 151.2Q952 150.2 987.5 165.2Q1023 180.2 1041 202.2Z"/><path class="dk" d="M1278 118.2Q1264 135.2 1246.0 133.7Q1228 132.2 1209 119.2Q1190 106.2 1173.0 87.2Q1156 68.2 1144.5 49.7Q1133 31.2 1130 22.2Q1162 16.2 1197.0 26.2Q1232 36.2 1256.5 59.7Q1281 83.2 1278 118.2Z"/><path class="dk d2" d="M1161 188.2Q1139 197.2 1120.5 190.7Q1102 184.2 1087 170.2Q1070 153.2 1057.0 129.7Q1044 106.2 1035 86.2Q1060 85.2 1088.5 91.2Q1117 97.2 1137 112.2Q1154 124.2 1161.5 143.2Q1169 162.2 1161 188.2Z"/></svg><div class="sp-word">KODO</div></div>
 <header class="top" id="title"></header>
 <main id="app"></main>
 
@@ -573,7 +571,7 @@ header.top.compact .mini-car{opacity:1;transform:none;pointer-events:auto;cursor
 <script>
 'use strict';
 const KEY = 'kodo.v1';
-const APP_VERSION = 13; // keep in step with VERSION in sw.js
+const APP_VERSION = 14; // keep in step with VERSION in sw.js
 const $ = (s, r = document) => r.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2, 10);
 const pad = n => String(n).padStart(2, '0');
@@ -705,10 +703,8 @@ function allItems() {
 }
 
 /* ---------- artwork ---------- */
-const LOGO = `<svg class="mark" viewBox="6 0 206 96" aria-label="KODO"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path class="ink" d="M28 27C44 27 58 25 70 21C69 27 66 31 60 35M24 58C20 74 28 81 50 81C62 81 74 80 86 77" stroke-width="13"/>
-  <path class="ink" d="M134 16L144 42M180 34C160 41 136 52 131 66C127 79 139 84 160 84C171 84 182 83 192 80" stroke-width="13"/>
-  <path class="dk" d="M181 10L188 25M200 6L207 21" stroke-width="9"/></g></svg>`;
+// こど in brush style (glyphs from Yuji Syuku, SIL Open Font License).
+const LOGO = `<svg class="mark" viewBox="0 0 1298 816" aria-label="KODO"><path class="ink" d="M452 772.2Q444 785.2 426.5 789.7Q409 794.2 394 795.2Q325 798.2 259.0 782.7Q193 767.2 139.5 737.7Q86 708.2 52 669.2Q48 646.2 41.5 632.7Q35 619.2 29 601.2Q32 573.2 44.0 542.7Q56 512.2 71.0 486.2Q86 460.2 96.5 443.7Q107 427.2 107 427.2Q103 445.2 100.5 463.2Q98 481.2 98 500.2Q97 552.2 114.0 597.7Q131 643.2 174 662.2Q207 676.2 244.0 680.2Q281 684.2 318.5 687.7Q356 691.2 387 707.2Q413 720.2 429.5 731.2Q446 742.2 452 772.2ZM445 272.2Q416 288.2 383.0 291.7Q350 295.2 317.5 297.2Q285 299.2 255 311.2Q251 309.2 257 304.2Q262 298.2 262 295.2Q247 299.2 228.0 308.2Q209 317.2 195.0 325.2Q181 333.2 181 333.2Q200 304.2 226.0 283.2Q252 262.2 274 236.2Q219 238.2 169.0 234.2Q119 230.2 80.5 212.2Q42 194.2 20 156.2Q29 146.2 41.5 144.7Q54 143.2 68 143.2Q73 143.2 77.5 143.2Q82 143.2 87 143.2Q133 140.2 184.0 142.2Q235 144.2 283.5 152.2Q332 160.2 371.0 176.2Q410 192.2 432 217.2Q453 240.2 445 272.2Z M1041 202.2Q1054 217.2 1053.5 234.2Q1053 251.2 1033 266.2Q1017 278.2 981.5 288.2Q946 298.2 911 312.2Q883 323.2 854.0 340.2Q825 357.2 804 370.2Q791 377.2 776.0 388.2Q761 399.2 756 410.2Q752 419.2 753.5 428.2Q755 437.2 757 445.2Q760 457.2 761.0 468.7Q762 480.2 753 494.2Q735 501.2 718.5 494.7Q702 488.2 694 477.2Q676 493.2 656.5 519.2Q637 545.2 627.0 575.2Q617 605.2 628 634.2Q637 658.2 666.5 674.2Q696 690.2 735.5 697.7Q775 705.2 814 705.2Q842 704.2 866.0 699.7Q890 695.2 907 686.2Q931 695.2 953.0 694.2Q975 693.2 1005 702.2Q1007 710.2 1012.5 715.2Q1018 720.2 1025 724.2Q1023 730.2 1023.5 734.7Q1024 739.2 1025 743.2Q1026 748.2 1025.5 752.7Q1025 757.2 1017 763.2Q981 773.2 942.0 779.2Q903 785.2 863 785.2Q806 785.2 752.0 773.7Q698 762.2 653.5 737.7Q609 713.2 581 674.2Q559 643.2 559.5 611.7Q560 580.2 570 539.2Q574 525.2 577.5 509.7Q581 494.2 585 487.2Q588 482.2 596.5 476.7Q605 471.2 610 463.2Q613 458.2 622.5 441.7Q632 425.2 640.5 408.2Q649 391.2 649 385.2Q650 366.2 636.5 339.2Q623 312.2 609 287.2Q605 279.2 600.5 271.7Q596 264.2 593 257.2Q574 217.2 555.5 189.7Q537 162.2 522 134.2Q605 146.2 649.0 198.2Q693 250.2 718 324.2Q758 295.2 808.0 260.7Q858 226.2 908 199.2Q901 191.2 888.0 189.2Q875 187.2 865 181.2Q871 165.2 886.0 158.2Q901 151.2 920 151.2Q952 150.2 987.5 165.2Q1023 180.2 1041 202.2Z"/><path class="dk" d="M1278 118.2Q1264 135.2 1246.0 133.7Q1228 132.2 1209 119.2Q1190 106.2 1173.0 87.2Q1156 68.2 1144.5 49.7Q1133 31.2 1130 22.2Q1162 16.2 1197.0 26.2Q1232 36.2 1256.5 59.7Q1281 83.2 1278 118.2Z M1161 188.2Q1139 197.2 1120.5 190.7Q1102 184.2 1087 170.2Q1070 153.2 1057.0 129.7Q1044 106.2 1035 86.2Q1060 85.2 1088.5 91.2Q1117 97.2 1137 112.2Q1154 124.2 1161.5 143.2Q1169 162.2 1161 188.2Z"/></svg>`;
 
 const CAR_HTML = name => `<div class="car"><i class="beam"></i><div class="shadow"></div><div class="carbody">
   <img src="img/car-side.webp" alt="${esc(name)}" width="614" height="208" draggable="false">
