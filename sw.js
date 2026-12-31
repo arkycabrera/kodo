@@ -2,9 +2,9 @@
 // The page (index.html) is fetched from the network first, so updates show on the next open;
 // the cached copy is only used when offline. Other files are served from cache and refreshed in the background.
 // Keep VERSION in step with APP_VERSION in index.html.
-const VERSION = 7;
+const VERSION = 8;
 const CACHE = 'kodo-v' + VERSION;
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/logo.svg', './img/car.webp'];
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/kodo-180.png', './icons/kodo-192.png', './icons/kodo-512.png', './icons/logo.svg', './img/car.webp'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' skips the browser's HTTP cache so we never store a stale copy.

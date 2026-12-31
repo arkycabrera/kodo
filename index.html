@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="KODO">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="img/car.webp" as="image">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="apple-touch-icon" href="icons/kodo-180.png">
 <link rel="icon" type="image/svg+xml" href="icons/logo.svg">
 <title>KODO</title>
 <style>
@@ -212,7 +212,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:0;padd
 <script>
 'use strict';
 const KEY = 'kodo.v1';
-const APP_VERSION = 7; // keep in step with VERSION in sw.js
+const APP_VERSION = 8; // keep in step with VERSION in sw.js
 const $ = (s, r = document) => r.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2, 10);
 const pad = n => String(n).padStart(2, '0');
